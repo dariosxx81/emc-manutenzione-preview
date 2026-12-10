@@ -33,24 +33,24 @@ function createPetroEmcApp() {
       {
         num: '01',
         eyebrow: 'DAL 1954 · CATANIA & SUD ITALIA',
-        title: 'Ingegneria per Carburanti, Gas e Criogenia.',
-        desc: 'Progettiamo, costruiamo e collaudiamo impianti petroliferi, reti GPL/CNG/LNG, impianti elettrici ATEX e autocisterne nel nostro polo di 4.600 mq a Catania.',
+        title: 'Impianti Carburanti, Gas & Criogenia.',
+        desc: 'Progettiamo, costruiamo e collaudiamo impianti petroliferi, reti GPL/CNG/LNG, impianti ATEX e autocisterne nel polo di 4.600 mq a Catania.',
         img: '../mockup/assets/img/tanker-workshop.jpg',
         alt: 'Officina moderna E.M.C. Manutenzione per collaudo e taratura autobotti'
       },
       {
         num: '02',
         eyebrow: 'CENTRO AUTORIZZATO CRYO SERVICE',
-        title: 'Assistenza & Vuoto su Impianti Criogenici.',
-        desc: 'Collaudi complessi su autobotti criogeniche per Ossigeno, Azoto e Argon, revisione pompe criogeniche e ripristino del vuoto nell’intercapedine.',
+        title: 'Assistenza & Vuoto per Gas Criogenici.',
+        desc: 'Collaudi complessi su autobotti criogeniche per Ossigeno, Azoto e Argon, revisione pompe criogeniche e ripristino vuoto intercapedine.',
         img: '../mockup/assets/img/cryogenics-plant.jpg',
         alt: 'Collettori e valvole criogeniche per gas tecnici'
       },
       {
         num: '03',
         eyebrow: 'COSTRUTTORI METRICI & ATEX',
-        title: 'Tarature, Verifiche SDT e Impianti ATEX.',
-        desc: 'Controllo scintillografo, prove di tenuta con azoto e ultrasuoni, impianti elettrici ATEX, verifiche decennali GPL e revisioni triennali ed esennali.',
+        title: 'Tarature, Prove SDT & Impianti ATEX.',
+        desc: 'Controllo scintillografo, prove di tenuta con azoto e ultrasuoni, impianti elettrici ATEX, verifiche decennali GPL e revisioni autobotti.',
         img: '../mockup/assets/img/atex-engineering.jpg',
         alt: 'Tecnico qualificato E.M.C. su quadri elettrici ATEX'
       }
