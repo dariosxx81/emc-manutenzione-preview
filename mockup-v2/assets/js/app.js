@@ -7,10 +7,27 @@ function createPetroEmcApp() {
   return {
     mobileMenu: false,
     activeSlide: 0,
+    slideTimer: null,
     portfolioFilter: 'tutti',
     openFaq: 0,
     quoteSubmitted: false,
     quoteError: '',
+
+    init() {
+      this.startAutoSlide();
+    },
+
+    startAutoSlide() {
+      if (this.slideTimer) clearInterval(this.slideTimer);
+      this.slideTimer = setInterval(() => {
+        this.activeSlide = (this.activeSlide + 1) % this.heroSlides.length;
+      }, 5000);
+    },
+
+    goToSlide(idx) {
+      this.activeSlide = idx;
+      this.startAutoSlide();
+    },
 
     heroSlides: [
       {
