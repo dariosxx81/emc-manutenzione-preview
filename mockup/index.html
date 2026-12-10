@@ -15,7 +15,7 @@
   <!-- Custom Stylesheet -->
   <link rel="stylesheet" href="assets/css/style.css" />
 
-  <!-- IMPORTANT: app.js caricato PRIMA di Alpine.js -->
+  <!-- app.js caricato PRIMA di Alpine.js -->
   <script defer src="assets/js/app.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
@@ -94,7 +94,7 @@
   }
   </script>
 </head>
-<body x-data="emcApp()">
+<body x-data="emcApp()" :class="{ 'menu-open': mobileMenu }">
 
   <!-- 1. Top Utility Bar -->
   <div class="top-utility-bar">
@@ -114,7 +114,17 @@
         </span>
       </div>
       <div class="top-utility-group">
-        <span class="top-utility-item">Lun–Ven: 07:00–13:00 / 14:30–18:00</span>
+        <div class="social-links" aria-label="Canali social aziendali">
+          <a href="#contatti" class="social-link-btn social-link-btn-sm" aria-label="Facebook E.M.C. Manutenzione">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V11H8v3h2v7h3v-7h2.5l.5-3H13V9.5c0-.28.22-.5.5-.5z"/></svg>
+          </a>
+          <a href="#contatti" class="social-link-btn social-link-btn-sm" aria-label="Instagram E.M.C. Manutenzione">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#contatti" class="social-link-btn social-link-btn-sm" aria-label="LinkedIn E.M.C. Manutenzione">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"/></svg>
+          </a>
+        </div>
         <span class="top-utility-badge">Dal 1954 · P.IVA 04587100878</span>
       </div>
     </div>
@@ -152,23 +162,47 @@
     </div>
   </header>
 
-  <!-- Mobile Offcanvas Drawer -->
-  <div class="mobile-drawer" x-show="mobileMenu" x-transition.opacity x-cloak>
-    <div style="display:flex; justify-content:space-between; align-items:center;">
-      <span class="text-eyebrow" style="color:var(--emc-yellow);">E.M.C. Manutenzione S.r.l.</span>
-      <button type="button" @click="mobileMenu = false" aria-label="Chiudi menu" style="background:rgba(255,255,255,0.1); border:none; color:#fff; width:40px; height:40px; border-radius:10px; font-size:1.2rem; cursor:pointer;">✕</button>
+  <!-- Mobile Offcanvas Drawer (Logo Light + Pulsante Chiudi Nitido + Social) -->
+  <div class="mobile-drawer" x-show="mobileMenu" x-transition.opacity x-cloak role="dialog" aria-modal="true" aria-label="Menu di navigazione mobile">
+    <div class="mobile-drawer-header">
+      <img src="assets/img/logo-light.png" alt="E.M.C. Manutenzione S.r.l." class="mobile-drawer-logo" />
+      <button type="button" class="mobile-close-btn" @click="mobileMenu = false" aria-label="Chiudi menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
     </div>
-    <nav style="display:flex; flex-direction:column; gap:18px; font-family:var(--font-display); font-size:1.35rem; font-weight:700; margin-top:18px;">
+
+    <nav class="mobile-drawer-nav" aria-label="Menu mobile">
       <a href="#azienda" @click="mobileMenu=false">Azienda dal 1954</a>
       <a href="#divisioni" @click="mobileMenu=false">Divisioni &amp; Servizi</a>
       <a href="#settori" @click="mobileMenu=false">Settori Operativi</a>
       <a href="#certificazioni" @click="mobileMenu=false">Certificazioni &amp; Corsi</a>
       <a href="#realizzazioni" @click="mobileMenu=false">Interventi &amp; Progetti</a>
-      <a href="#preventivo" @click="mobileMenu=false" style="color:var(--emc-yellow);">Richiedi Preventivo B2B</a>
+      <a href="#preventivo" @click="mobileMenu=false" style="color:var(--emc-yellow); border-bottom-color:rgba(248,240,64,0.28);">Richiedi Preventivo B2B</a>
+      <a href="#contatti" @click="mobileMenu=false">Sedi &amp; Contatti</a>
     </nav>
-    <div style="margin-top:auto; font-size:0.88rem; color:var(--emc-muted-light);">
-      <div>Via Filippo Anfuso snc · Blocco Palma 1, 2 · Catania</div>
-      <div style="margin-top:6px;">Tel. 095 816 3627 · emcmanutenzione@emcmanutenzione.it</div>
+
+    <div class="mobile-drawer-footer">
+      <div>
+        <div style="font-family:var(--font-display); font-size:0.72rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:var(--emc-yellow); margin-bottom:10px;">Seguici</div>
+        <div class="social-links">
+          <a href="#contatti" @click="mobileMenu=false" class="social-link-btn" aria-label="Facebook E.M.C. Manutenzione">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V11H8v3h2v7h3v-7h2.5l.5-3H13V9.5c0-.28.22-.5.5-.5z"/></svg>
+          </a>
+          <a href="#contatti" @click="mobileMenu=false" class="social-link-btn" aria-label="Instagram E.M.C. Manutenzione">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#contatti" @click="mobileMenu=false" class="social-link-btn" aria-label="LinkedIn E.M.C. Manutenzione">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"/></svg>
+          </a>
+          <a href="tel:0958163627" class="social-link-btn" aria-label="Chiama E.M.C. Manutenzione">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div>Via Filippo Anfuso snc · Blocco Palma 1, 2 · Catania</div>
+        <div style="margin-top:4px;">Tel. 095 816 3627 · emcmanutenzione@emcmanutenzione.it</div>
+      </div>
     </div>
   </div>
 
@@ -328,7 +362,7 @@
       </div>
     </section>
 
-    <!-- 5. Chi Siamo (Split + Double Bezel + GSAP Counters) -->
+    <!-- 5. Chi Siamo -->
     <section id="azienda" class="section-pad bg-blueprint-light">
       <div class="container about-grid">
         <div class="gsap-stagger-group">
@@ -410,7 +444,6 @@
         </div>
 
         <div class="services-grid gsap-stagger-group">
-          <!-- Card 1 -->
           <article class="service-card-outer gsap-item">
             <div class="service-card-inner">
               <div class="service-card-photo">
@@ -429,7 +462,6 @@
             </div>
           </article>
 
-          <!-- Card 2 -->
           <article class="service-card-outer gsap-item">
             <div class="service-card-inner">
               <div class="service-card-photo">
@@ -448,7 +480,6 @@
             </div>
           </article>
 
-          <!-- Card 3 -->
           <article class="service-card-outer gsap-item">
             <div class="service-card-inner">
               <div class="service-card-photo">
@@ -467,7 +498,6 @@
             </div>
           </article>
 
-          <!-- Card 4 -->
           <article class="service-card-outer gsap-item">
             <div class="service-card-inner">
               <div class="service-card-photo">
@@ -486,7 +516,6 @@
             </div>
           </article>
 
-          <!-- Card 5: Criogenia & Cryo Service -->
           <article class="service-card-outer is-highlighted gsap-item">
             <div class="service-card-inner">
               <div class="service-card-photo">
@@ -505,7 +534,6 @@
             </div>
           </article>
 
-          <!-- Card 6 -->
           <article class="service-card-outer gsap-item">
             <div class="service-card-inner">
               <div class="service-card-photo">
@@ -527,7 +555,7 @@
       </div>
     </section>
 
-    <!-- 7. Settori Operativi (Light 3-Column Bento) -->
+    <!-- 7. Settori Operativi -->
     <section id="settori" class="section-pad">
       <div class="container">
         <span class="text-eyebrow text-eyebrow-boxed">Ambiti di Intervento</span>
@@ -594,7 +622,7 @@
       </div>
     </section>
 
-    <!-- 8. Workflow Operativo Interattivo (4 Step + Live Progress Panel) -->
+    <!-- 8. Workflow Operativo Interattivo -->
     <section class="section-pad bg-blueprint-light diagonal-accent">
       <div class="container">
         <span class="text-eyebrow text-eyebrow-boxed">Metodo Operativo</span>
@@ -643,11 +671,11 @@
       </div>
     </section>
 
-    <!-- 9. Sicurezza, Certificazioni & Corsi (Alpine Tabs) -->
+    <!-- 9. Sicurezza, Certificazioni & Corsi -->
     <section id="certificazioni" class="section-pad">
       <div class="container safety-grid">
         <div class="bezel-frame">
-          <img src="assets/img/atex-engineering.jpg" alt="Tecnico qualificato E.M.C. durante controllo sicurezza quadro ATEX" style="height:480px;" />
+          <img src="assets/img/atex-engineering.jpg" alt="Tecnico qualificato E.M.C. durante controllo sicurezza quadro ATEX" class="safety-photo-img" />
         </div>
 
         <div>
@@ -735,7 +763,7 @@
       </div>
     </section>
 
-    <!-- 10. Blueprint Strengths (4 Columns Dark) -->
+    <!-- 10. Blueprint Strengths -->
     <section class="section-pad section-dark bg-blueprint">
       <div class="container">
         <span class="text-eyebrow text-eyebrow-boxed">Perché E.M.C. Manutenzione</span>
@@ -766,7 +794,7 @@
       </div>
     </section>
 
-    <!-- 11. Interventi & Realizzazioni (Filterable Portfolio) -->
+    <!-- 11. Interventi & Realizzazioni -->
     <section id="realizzazioni" class="section-pad">
       <div class="container">
         <div class="portfolio-header">
@@ -807,7 +835,7 @@
       <div class="container quote-grid">
         <div class="quote-info-card">
           <span class="text-eyebrow" style="color:var(--emc-yellow);">Preventivi &amp; Assistenza B2B</span>
-          <h2 style="color:#fff; font-size:2rem; margin-top:14px;">Richiedi un sopralluogo o un preventivo tecnico.</h2>
+          <h2 style="color:#fff; font-size:1.85rem; margin-top:14px;">Richiedi un sopralluogo o un preventivo tecnico.</h2>
           <p style="color:var(--emc-muted-light); margin-top:14px;">
             Seleziona la divisione, indica le eventuali certificazioni o verifiche normative richieste e descrivi l’impianto o il mezzo: il nostro ufficio tecnico di Catania ti risponderà in tempi rapidi.
           </p>
@@ -832,7 +860,7 @@
         <div class="quote-form-card">
           <template x-if="!quoteSubmitted">
             <form @submit.prevent="submitQuote">
-              <h3 style="font-size:1.45rem; color:var(--emc-navy); margin-bottom:20px;">Modulo Richiesta Preventivo / Intervento</h3>
+              <h3 style="font-size:1.4rem; color:var(--emc-navy); margin-bottom:20px;">Modulo Richiesta Preventivo / Intervento</h3>
 
               <div class="form-grid-2">
                 <div class="form-field">
@@ -926,7 +954,7 @@
       </div>
     </section>
 
-    <!-- 13. FAQ Tecniche (GEO/AEO Answer-First Accordion) -->
+    <!-- 13. FAQ Tecniche -->
     <section class="section-pad">
       <div class="container faq-grid">
         <div>
@@ -948,7 +976,7 @@
             <div class="faq-item">
               <button type="button" class="faq-trigger" @click="openFaq = openFaq === idx ? -1 : idx">
                 <span x-text="item.q"></span>
-                <span x-text="openFaq === idx ? '−' : '+'" style="font-size:1.3rem; color:var(--emc-red);"></span>
+                <span x-text="openFaq === idx ? '−' : '+'" style="font-size:1.3rem; color:var(--emc-red); flex-shrink:0;"></span>
               </button>
               <div class="faq-body" x-show="openFaq === idx" x-transition x-text="item.a"></div>
             </div>
@@ -958,15 +986,13 @@
     </section>
   </main>
 
-  <!-- 14. Footer Dark con Watermark Monogramma -->
+  <!-- 14. Footer Dark con Logo Light, Icone Social & Watermark Monogramma -->
   <footer id="contatti" class="site-footer">
     <img src="assets/img/monogramma.png" alt="" class="footer-watermark" aria-hidden="true" />
     <div class="container">
       <div class="footer-grid">
         <div>
-          <div style="background:#fff; display:inline-block; padding:10px 14px; border-radius:12px;">
-            <img src="assets/img/logo.png" alt="E.M.C. Manutenzione S.r.l." style="height:40px; width:auto;" />
-          </div>
+          <img src="assets/img/logo-light.png" alt="E.M.C. Manutenzione S.r.l." class="footer-logo" />
           <p style="margin-top:18px; font-size:0.9rem; color:var(--emc-muted-light);">
             Dal 1954 progettazione, costruzione, manutenzione e collaudo di impianti per carburanti, gas, criogenia e veicoli speciali nel Sud Italia.
           </p>
@@ -974,6 +1000,20 @@
             P.IVA: 04587100878 · REA: CT-305833<br />
             PEC: fratellimanno.snc@pec.it
           </p>
+          <div class="social-links" style="margin-top:18px;" aria-label="Canali social E.M.C. Manutenzione">
+            <a href="#contatti" class="social-link-btn" aria-label="Facebook E.M.C. Manutenzione">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V11H8v3h2v7h3v-7h2.5l.5-3H13V9.5c0-.28.22-.5.5-.5z"/></svg>
+            </a>
+            <a href="#contatti" class="social-link-btn" aria-label="Instagram E.M.C. Manutenzione">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="#contatti" class="social-link-btn" aria-label="LinkedIn E.M.C. Manutenzione">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"/></svg>
+            </a>
+            <a href="tel:0958163627" class="social-link-btn" aria-label="Contatto telefonico diretto">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </a>
+          </div>
         </div>
 
         <div>

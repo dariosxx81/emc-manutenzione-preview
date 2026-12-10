@@ -1,18 +1,15 @@
 # progress.md — E.M.C. Manutenzione S.r.l.
 
 **Ultimo aggiornamento:** 2026-12-10
-**Fase corrente:** Fase 3 completata e pubblicata online su GitHub Pages (`dariosxx81/emc-manutenzione-preview`).
+**Fase corrente:** Fase 3 aggiornata su GitHub Pages (`dariosxx81/emc-manutenzione-preview`) con fix mobile, `logo-light.png` e icone social.
 
 ## Completato
-- **Fix definitivo Alpine.js:** spostato `assets/js/app.js` prima del CDN Alpine.js ed esposto `window.emcApp` globalmente (`createEmcApp`). Verificata l'assenza di errori console e il corretto rendering di tutte le sezioni dinamiche (`x-for`, `x-if`, tab e filtri).
-- **Hero con divisione diagonale a metà (50/50):** pannello sinistro navy profondo `#081238` + griglia blueprint, pannello destro tagliato in diagonale (`clip-path`) con bordo accento rosso/giallo, foto reale della sede (`real-sede-cryo.jpg`) e card flottante `CRYO SERVICE`.
-- **Marquee Partner con loghi grafici SVG a scorrimento:** loghi vettoriali dedicati per ExxonMobil, Kuwait Q8, ERG, Tamoil, IP Italiana Petroli, LUKOIL, SEPA e CRYO SERVICE.
-- **6 Card Divisioni Operative con foto dedicata:** ciascuna card nella sezione *Servizi tecnici completi, dalla posa al collaudo* dispone di una foto reale o generata ad alta definizione (`real-piazzale-gpl.jpg`, `real-erogatori.jpg`, `real-impianto-serbatoi.jpg`, `atex-engineering.jpg`, `cryogenics-plant.jpg`, `tanker-workshop.jpg`).
-- **Modulo Preventivo B2B potenziato:** aggiunti 6 checkbox/pill interattivi per richiedere esplicitamente **Certificazioni, Abilitazioni & Verifiche** (*Taratura Metrica*, *Conformità ATEX*, *Verifiche Decennali GPL / SDT*, *Revisioni Triennali / Esennali*, *Collaudi Cryo Service*, *Dossier Gare/Appalti*).
-- **Deploy su GitHub Pages:**
-  - Creato repository pubblico `https://github.com/dariosxx81/emc-manutenzione-preview` (`main`).
-  - Aggiunto `index.html` di redirect verso `mockup/` e `.gitignore` (esclude `materiale/` e `PROJECT_ACCESS.md`).
-  - Attivato GitHub Pages: `https://dariosxx81.github.io/emc-manutenzione-preview/` e `https://dariosxx81.github.io/emc-manutenzione-preview/mockup/`.
+- **Logo Light & Ottimizzazione Peso:** generato `mockup/assets/img/logo-light.png` (`900x200`, 21 KB) da `materiale/logo_3.png` convertendo il testo e gli archi blu in bianco puro `#FFFFFF` su fondo trasparente e mantenendo rosso e giallo del monogramma; ottimizzato anche `mockup/assets/img/logo.png` (42 KB).
+- **Menu Laterale Mobile (`.mobile-drawer`):** inserito `logo-light.png`, pulsante di chiusura SVG ad alto contrasto (`44x44`), blocco scroll body (`.menu-open`), `z-index: 9999` e icone social circolari (Facebook, Instagram, LinkedIn, Telefono).
+- **Footer & Top Bar Social:** sostituito il box bianco del footer con `logo-light.png` su fondo navy `#081238` e aggiunte le icone social nella prima colonna del footer (e nella top bar desktop).
+- **Fix Overflow Orizzontale Mobile (Contact Form & Pagina):** applicato `overflow-x: clip; max-width: 100%;` su `html, body, main, section, footer`, `min-width: 0` su tutti i figli grid (`.quote-grid > *`, `.form-grid-2 > *`, `.cert-pills-grid > *`, ecc.), `overflow-wrap: anywhere` su card/recapiti lunghi, `ellipsis` su `<select>` e wrapping sui pulsanti `.btn-emc`.
+- **Deploy su GitHub Pages:** aggiornato `https://github.com/dariosxx81/emc-manutenzione-preview` (`main`) con URL live `https://dariosxx81.github.io/emc-manutenzione-preview/`.
+- **Nota verifica:** il controllo asset (`18` asset, `0` mancanti) e `node --check` (`exit: 0`) sono passati dopo l'ultima modifica; il test visivo nel browser Chrome DevTools a `390x844` non ha potuto connettersi (`DevToolsActivePort` ENOENT su Chrome host).
 
 ## File Principali
 - `DESIGN.md`
@@ -22,8 +19,9 @@
 - `mockup/index.html`
 - `mockup/assets/css/style.css`
 - `mockup/assets/js/app.js`
+- `mockup/assets/img/logo.png`
+- `mockup/assets/img/logo-light.png`
 - `mockup/assets/presentazione-emc.pdf`
-- `mockup/assets/img/*`
 
 ## Prossimi Passi (Dopo Approvazione Utente)
 - **Fase 4 — Sito PHP Custom Modulare:**
