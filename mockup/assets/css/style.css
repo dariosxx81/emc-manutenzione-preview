@@ -1843,7 +1843,7 @@ h1, h2, h3, h4, .font-display {
   .hero-left-pane {
     padding: 36px 16px 28px;
   }
-  /* Centratura armoniosa degli elementi su mobile */
+  /* Centratura armoniosa e completa su mobile */
   .services-header,
   .portfolio-header {
     justify-content: center;
@@ -1867,7 +1867,9 @@ h1, h2, h3, h4, .font-display {
   .social-links {
     justify-content: center;
   }
-  .about-grid .gsap-stagger-group > div[style*="display:flex"] {
+  .about-grid .gsap-stagger-group > div[style*="display:flex"],
+  .checklist-cards > div[style*="margin-top"] {
+    display: flex;
     justify-content: center;
   }
   .counter-card,
@@ -1875,10 +1877,27 @@ h1, h2, h3, h4, .font-display {
   .wcu-card,
   .workflow-step-btn,
   .workflow-panel,
+  .service-card-body,
+  .project-body,
   .footer-grid > div,
   .footer-bottom {
     text-align: center;
     justify-content: center;
+  }
+  .industry-num {
+    position: static;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+  .service-photo-badge,
+  .project-cat-badge {
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+  .service-specs li {
+    justify-content: center;
+    text-align: left;
   }
   .footer-logo {
     margin: 0 auto;
@@ -1890,11 +1909,17 @@ h1, h2, h3, h4, .font-display {
     margin-right: auto;
   }
   .check-item,
-  .service-card-body,
-  .project-body,
   .quote-form-card,
   .faq-item {
     text-align: left;
+  }
+  .btn-emc {
+    padding: 10px 10px 10px 18px;
+    font-size: 0.84rem;
+    white-space: normal;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
   }
   .safety-photo-wrap {
     min-height: 280px;
