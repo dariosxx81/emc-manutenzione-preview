@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="assets/css/style.css?v=20261210v2e" />
-  <script defer src="assets/js/app.js?v=20261210v2e"></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261210v2g" />
+  <script defer src="assets/js/app.js?v=20261210v2g"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
 </head>
 <body x-data="petroEmcApp()" :class="{ 'menu-open': mobileMenu }">
@@ -52,16 +52,18 @@
       <a href="index.html" class="pl-logo-link" aria-label="E.M.C. Manutenzione S.r.l. Home">
         <img src="../mockup/assets/img/logo.png" alt="Logo E.M.C. Manutenzione S.r.l." />
       </a>
-      <nav aria-label="Navigazione principale" style="display:flex; align-items:center;">
-        <ul class="pl-nav">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="index.html#azienda">Azienda</a></li>
-          <li><a href="index.html#divisioni">Divisioni</a></li>
-          <li><a href="progetto.html" class="is-active">Progetti</a></li>
-          <li><a href="contatti.html">Contatti</a></li>
-        </ul>
-      </nav>
-      <a href="contatti.html#modulo-contatti" class="pl-header-cta">Richiedi Preventivo</a>
+      <div class="pl-nav-wrap">
+        <nav aria-label="Navigazione principale">
+          <ul class="pl-nav">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#azienda">Azienda</a></li>
+            <li><a href="index.html#divisioni">Divisioni</a></li>
+            <li><a href="progetto.html" class="is-active">Progetti</a></li>
+            <li><a href="contatti.html">Contatti</a></li>
+          </ul>
+        </nav>
+        <a href="contatti.html#modulo-contatti" class="pl-header-cta">Richiedi Preventivo</a>
+      </div>
       <button type="button" class="pl-mobile-btn" @click="mobileMenu = true" aria-label="Apri menu">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>

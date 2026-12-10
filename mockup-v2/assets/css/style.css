@@ -341,16 +341,22 @@ h1, h2, h3, h4, .font-display {
 
 .pl-header-inner {
   display: flex;
-  align-items: stretch;
+  align-items: center;
   justify-content: space-between;
-  min-height: 88px;
-  gap: 20px;
+  min-height: 86px;
+  gap: 24px;
+}
+
+.pl-nav-wrap {
+  display: flex;
+  align-items: center;
+  gap: 28px;
 }
 
 .pl-logo-link {
   display: inline-flex;
   align-items: center;
-  padding: 12px 0;
+  padding: 10px 0;
 }
 
 .pl-logo-link img {
@@ -371,7 +377,7 @@ h1, h2, h3, h4, .font-display {
 
 .pl-nav a {
   font-family: var(--font-display);
-  font-size: 0.82rem;
+  font-size: 0.94rem;
   font-weight: 700;
   color: var(--pl-ink);
   padding: 8px 0;
@@ -402,19 +408,22 @@ h1, h2, h3, h4, .font-display {
 .pl-header-cta {
   display: inline-flex;
   align-items: center;
-  background: var(--pl-navy-ink);
+  justify-content: center;
+  background: var(--pl-red);
   color: var(--pl-white);
-  padding: 0 28px;
+  padding: 12px 22px;
   font-family: var(--font-display);
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   white-space: nowrap;
+  transition: background-color 0.25s var(--ease), transform 0.25s var(--ease);
 }
 
 .pl-header-cta:hover {
-  background: var(--pl-red);
+  background: var(--pl-navy);
+  transform: translateY(-1px);
 }
 
 .pl-mobile-btn {
@@ -1413,7 +1422,7 @@ h1, h2, h3, h4, .font-display {
    Responsive
    ========================================================================== */
 @media (max-width: 1024px) {
-  .pl-nav, .pl-header-cta {
+  .pl-nav-wrap, .pl-nav, .pl-header-cta {
     display: none;
   }
   .pl-mobile-btn {
