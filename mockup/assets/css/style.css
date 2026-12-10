@@ -1760,38 +1760,39 @@ h1, h2, h3, h4, .font-display {
     flex-direction: column;
     min-height: auto;
   }
-  .hero-visual-panel {
+  .hero-left-pane {
     order: 1;
+    justify-content: center;
+    padding: 48px 24px 44px;
+  }
+  .hero-visual-panel {
+    order: 2;
     display: flex;
     flex-direction: column;
     margin-left: 0;
     clip-path: none;
     min-height: auto;
-    background: var(--emc-navy-deep);
+    background: var(--emc-white);
   }
   .hero-visual-panel::before,
   .hero-visual-scrim {
     display: none;
   }
   .hero-visual-img {
-    height: 270px;
+    height: 280px;
     width: 100%;
     object-fit: cover;
-    clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
-    animation: heroZoomMobile 10s ease-in-out infinite alternate;
   }
   .hero-floating-card {
     position: relative;
-    z-index: 4;
-    margin: 14px 24px 0;
+    right: auto;
+    bottom: auto;
+    z-index: 5;
+    margin: -54px 24px 24px;
     max-width: none;
-    background: linear-gradient(155deg, rgba(16, 40, 128, 0.78), rgba(8, 18, 56, 0.96));
-    border-top: 2px solid var(--emc-red);
-  }
-  .hero-left-pane {
-    order: 2;
-    justify-content: center;
-    padding: 28px 24px 44px;
+    background: var(--emc-navy-deep);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 18px 38px -10px rgba(8, 18, 56, 0.38);
   }
   .about-grid,
   .workflow-grid,
@@ -1822,11 +1823,11 @@ h1, h2, h3, h4, .font-display {
     height: 245px;
   }
   .hero-floating-card {
-    margin: 12px 16px 0;
+    margin: -48px 16px 20px;
     padding: 16px;
   }
   .hero-left-pane {
-    padding: 24px 16px 38px;
+    padding: 40px 16px 36px;
   }
   .safety-photo-wrap {
     min-height: 280px;
