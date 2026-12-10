@@ -1445,6 +1445,9 @@ h1, h2, h3, h4, .font-display {
   .container {
     padding: 0 16px;
   }
+  .pl-topbar .pl-socials {
+    display: none;
+  }
   .pl-topbar-inner {
     justify-content: center;
     text-align: center;
@@ -1477,6 +1480,11 @@ h1, h2, h3, h4, .font-display {
     position: relative;
     height: 230px;
   }
+  .pl-eyebrow {
+    justify-content: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
   .pl-hero-actions,
   .pl-slide-dots,
   .pl-socials,
@@ -1492,6 +1500,43 @@ h1, h2, h3, h4, .font-display {
   }
   .pl-about-photo {
     height: 300px;
+  }
+  .pl-about-grid > div:last-child,
+  .pl-values-copy,
+  .pl-faq-grid > div:first-child,
+  .pl-quote-aside {
+    text-align: center;
+  }
+  .pl-bar-head {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+  }
+  .pl-bar-head span:last-child {
+    color: var(--pl-red);
+    font-weight: 800;
+  }
+  .pl-diamond-item {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+  .pl-diamond {
+    margin-top: 0;
+  }
+  .pl-years-box {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    max-width: none;
+    text-align: center;
+  }
+  .pl-btn,
+  .pl-link-underline {
+    margin-left: auto;
+    margin-right: auto;
   }
   .pl-services-grid,
   .pl-projects-grid,
