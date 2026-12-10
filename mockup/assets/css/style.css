@@ -520,6 +520,36 @@ h1, h2, h3, h4, .font-display {
   margin-top: 30px;
 }
 
+.hero-slide-dots {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.hero-slide-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--emc-white);
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s var(--ease-out);
+}
+
+.hero-slide-dot.is-active {
+  background: var(--emc-yellow);
+  border-color: var(--emc-yellow);
+  color: var(--emc-navy-deep);
+}
+
 .hero-trust-strip {
   display: flex;
   flex-wrap: wrap;
@@ -1769,15 +1799,44 @@ h1, h2, h3, h4, .font-display {
     display: inline-flex;
   }
   .hero-section {
+    position: relative;
     display: flex;
     flex-direction: column;
-    min-height: auto;
+    height: calc(100vh - 76px);
+    height: calc(100svh - 76px);
+    min-height: 580px;
+    overflow: hidden;
+  }
+  .hero-visual-panel {
+    display: contents;
+  }
+  .hero-visual-panel::before {
+    display: none;
+  }
+  .hero-visual-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+  }
+  .hero-visual-scrim {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(8, 18, 56, 0.80) 0%, rgba(8, 18, 56, 0.68) 60%, rgba(8, 18, 56, 0.90) 100%);
+    z-index: 2;
   }
   .hero-left-pane {
     order: 1;
+    position: relative;
+    z-index: 3;
+    flex: 1;
     justify-content: center;
-    padding: 44px 24px 32px;
+    padding: 28px 24px 18px;
     text-align: center;
+    background: none;
   }
   .hero-left-content {
     margin: 0 auto;
@@ -1787,38 +1846,29 @@ h1, h2, h3, h4, .font-display {
     margin-right: auto;
   }
   .hero-cta-group,
+  .hero-slide-dots,
   .hero-trust-strip {
     justify-content: center;
   }
-  .hero-visual-panel {
-    order: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-left: 0;
-    clip-path: none;
-    min-height: auto;
-    background: var(--emc-navy-deep);
-    padding-bottom: 28px;
-  }
-  .hero-visual-panel::before,
-  .hero-visual-scrim {
-    display: none;
-  }
-  .hero-visual-img {
-    height: 260px;
-    width: 100%;
-    object-fit: cover;
-  }
   .hero-floating-card {
-    position: static;
-    width: calc(100% - 48px);
-    margin: 20px auto 0;
-    max-width: 540px;
+    order: 2;
+    position: relative;
+    z-index: 4;
+    flex-shrink: 0;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    margin: 0;
+    max-width: none;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    border-top: 2px solid var(--emc-red);
     text-align: center;
-    background: rgba(13, 27, 76, 0.92);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    box-shadow: var(--shadow-dark);
+    background: rgba(8, 18, 56, 0.94);
+    padding: 16px 20px;
+    box-shadow: none;
   }
   .about-grid,
   .workflow-grid,
@@ -1845,16 +1895,14 @@ h1, h2, h3, h4, .font-display {
   .section-pad {
     padding: 64px 0;
   }
-  .hero-visual-img {
-    height: 220px;
+  .hero-left-pane {
+    padding: 22px 16px 14px;
+  }
+  .hero-trust-strip {
+    display: none;
   }
   .hero-floating-card {
-    width: calc(100% - 32px);
-    margin: 16px auto 0;
-    padding: 16px;
-  }
-  .hero-left-pane {
-    padding: 36px 16px 28px;
+    padding: 14px 16px;
   }
   /* Centratura armoniosa e completa su mobile */
   .services-header,
