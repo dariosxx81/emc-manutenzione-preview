@@ -18,8 +18,8 @@ function createPetroEmcApp() {
         eyebrow: 'DAL 1954 · CATANIA & SUD ITALIA',
         title: 'Ingegneria per Carburanti, Gas e Criogenia.',
         desc: 'Progettiamo, costruiamo e collaudiamo impianti petroliferi, reti GPL/CNG/LNG, impianti elettrici ATEX e autocisterne nel nostro polo di 4.600 mq a Catania.',
-        img: '../mockup/assets/img/real-sede-cryo.jpg',
-        alt: 'Sede operativa E.M.C. Manutenzione S.r.l. a Catania'
+        img: '../mockup/assets/img/tanker-workshop.jpg',
+        alt: 'Officina moderna E.M.C. Manutenzione per collaudo e taratura autobotti'
       },
       {
         num: '02',
@@ -32,10 +32,10 @@ function createPetroEmcApp() {
       {
         num: '03',
         eyebrow: 'COSTRUTTORI METRICI & ATEX',
-        title: 'Tarature, Verifiche SDT e Revisioni Autobotti.',
-        desc: 'Controllo scintillografo, prove di tenuta con azoto e ultrasuoni, verifiche decennali GPL e revisioni periodiche triennali ed esennali.',
-        img: '../mockup/assets/img/tanker-workshop.jpg',
-        alt: 'Officina revisione e taratura autobotti E.M.C.'
+        title: 'Tarature, Verifiche SDT e Impianti ATEX.',
+        desc: 'Controllo scintillografo, prove di tenuta con azoto e ultrasuoni, impianti elettrici ATEX, verifiche decennali GPL e revisioni triennali ed esennali.',
+        img: '../mockup/assets/img/atex-engineering.jpg',
+        alt: 'Tecnico qualificato E.M.C. su quadri elettrici ATEX'
       }
     ],
 

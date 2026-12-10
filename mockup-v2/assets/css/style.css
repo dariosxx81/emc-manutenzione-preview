@@ -6,22 +6,23 @@
 
 :root {
   --pl-white: #FFFFFF;
-  --pl-offwhite: #F8FAFC;
-  --pl-surface: #F1F5F9;
+  --pl-offwhite: #F4F7FB;
+  --pl-surface: #EAF0F8;
   --pl-navy: #102880;
-  --pl-navy-deep: #0A1931;
-  --pl-navy-ink: #081238;
+  --pl-navy-deep: #102880;
+  --pl-navy-ink: #102880;
+  --pl-navy-footer: #0B1D5E;
   --pl-red: #F05038;
   --pl-red-dark: #D63E27;
   --pl-yellow: #F8F040;
-  --pl-ink: #0F172A;
+  --pl-ink: #1E293B;
   --pl-muted: #475569;
-  --pl-border: #E2E8F0;
+  --pl-border: #DCE4F0;
 
   --font-display: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --shadow-card: 0 14px 36px -12px rgba(8, 18, 56, 0.08);
+  --shadow-card: 0 14px 36px -12px rgba(16, 40, 128, 0.10);
 }
 
 *, *::before, *::after {
@@ -343,41 +344,44 @@ h1, h2, h3, h4, .font-display {
 }
 
 /* ==========================================================================
-   2. Hero Chiaro Luminoso (PetroLink Split + Barra Rossa Contatti)
+   2. Hero Full-Width Split 50/50 (Sinistra Testo Chiaro | Destra Foto Diagonale Full-Height)
    ========================================================================== */
 .pl-hero {
-  background: linear-gradient(115deg, #F4F7FB 0%, #FFFFFF 55%, #EEF4FA 100%);
+  background: var(--pl-offwhite);
   position: relative;
   border-bottom: 1px solid var(--pl-border);
+  overflow: hidden;
 }
 
 .pl-hero-grid {
   display: grid;
-  grid-template-columns: 1.02fr 0.98fr;
-  gap: 40px;
-  align-items: center;
-  min-height: 560px;
-  padding: 48px 0 0;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  min-height: 580px;
+  width: 100%;
 }
 
 .pl-hero-copy {
-  padding-bottom: 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 64px 52px 64px max(24px, calc((100vw - 1240px) / 2 + 24px));
 }
 
 .pl-hero-title {
-  font-size: clamp(2.25rem, 4.4vw, 3.65rem);
+  font-size: clamp(2.15rem, 3.8vw, 3.35rem);
   font-weight: 900;
-  color: var(--pl-navy-ink);
+  color: var(--pl-navy);
   margin-top: 14px;
-  line-height: 1.07;
+  line-height: 1.08;
 }
 
 .pl-hero-title span {
-  color: var(--pl-navy);
+  color: var(--pl-red);
 }
 
 .pl-hero-desc {
-  font-size: 1.04rem;
+  font-size: 1.02rem;
   color: var(--pl-muted);
   max-width: 500px;
   margin-top: 18px;
@@ -394,15 +398,15 @@ h1, h2, h3, h4, .font-display {
 .pl-slide-dots {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-top: 40px;
+  gap: 12px;
+  margin-top: 38px;
 }
 
 .pl-slide-dot {
   width: 38px;
   height: 38px;
-  border: 1px solid transparent;
-  background: transparent;
+  border: 1px solid var(--pl-border);
+  background: var(--pl-white);
   font-family: var(--font-display);
   font-size: 0.78rem;
   font-weight: 800;
@@ -415,42 +419,64 @@ h1, h2, h3, h4, .font-display {
 }
 
 .pl-slide-dot.is-active {
-  border-color: var(--pl-navy-ink);
-  color: var(--pl-navy-ink);
-  background: var(--pl-white);
+  border-color: var(--pl-navy);
+  color: var(--pl-white);
+  background: var(--pl-navy);
 }
 
-/* Right Hero Photo + Red Contact Bar */
+/* Right Hero Full-Height Diagonal Cut Photo + Red Contact Bar */
 .pl-hero-media {
   position: relative;
-  height: 100%;
+  min-height: 580px;
+  margin-left: -4%;
+  clip-path: polygon(9% 0, 100% 0, 100% 100%, 0 100%);
+  background: var(--pl-navy);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
+  overflow: hidden;
+}
+
+.pl-hero-media::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--pl-red) 0%, var(--pl-yellow) 100%);
+  clip-path: polygon(9% 0, 10.2% 0, 1.2% 100%, 0 100%);
+  z-index: 4;
+  pointer-events: none;
 }
 
 .pl-hero-photo-box {
-  position: relative;
-  height: 440px;
-  overflow: hidden;
-  background: var(--pl-navy-deep);
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }
 
 .pl-hero-photo-box img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: opacity 0.4s ease;
+  object-position: center;
+}
+
+.pl-hero-photo-box::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 40, 128, 0.08) 0%, rgba(16, 40, 128, 0.42) 100%);
 }
 
 .pl-hero-red-bar {
+  position: relative;
+  z-index: 5;
+  margin-left: 10%;
   background: var(--pl-red);
   color: var(--pl-white);
-  padding: 22px 28px;
+  padding: 20px 28px;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  position: relative;
+  gap: 18px;
 }
 
 .pl-hero-bar-item {
@@ -581,48 +607,26 @@ h1, h2, h3, h4, .font-display {
 }
 
 /* ==========================================================================
-   5. Dark Navy Values Block ("70+ Anni" Red Badge + 3 Diamond Pillars)
+   5. Blocco Blu EMC Valori & Qualità (2 Colonne Bilanciate — Zero Buco Bianco)
    ========================================================================== */
 .pl-values-section {
-  background: var(--pl-navy-deep);
+  background: var(--pl-navy);
   color: var(--pl-white);
   position: relative;
+  padding: 84px 0;
 }
 
 .pl-values-grid {
   display: grid;
-  grid-template-columns: 0.42fr 1fr 0.78fr;
-  gap: 40px;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 52px;
   align-items: stretch;
 }
 
-.pl-years-col {
+.pl-values-copy {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  background: var(--pl-white);
-}
-
-.pl-years-box {
-  background: var(--pl-red);
-  color: var(--pl-white);
-  padding: 28px 24px;
-  position: relative;
-}
-
-.pl-years-num {
-  font-family: var(--font-display);
-  font-size: 3rem;
-  font-weight: 900;
-  line-height: 1;
-}
-
-.pl-years-num span {
-  color: var(--pl-yellow);
-}
-
-.pl-values-copy {
-  padding: 64px 0;
+  justify-content: center;
 }
 
 .pl-diamond-list {
@@ -644,18 +648,42 @@ h1, h2, h3, h4, .font-display {
   transform: rotate(45deg);
   margin-top: 6px;
   flex-shrink: 0;
-  outline: 2px solid rgba(248, 240, 64, 0.35);
+  outline: 2px solid rgba(248, 240, 64, 0.45);
 }
 
 .pl-values-photo {
   position: relative;
-  min-height: 400px;
+  min-height: 440px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .pl-values-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.pl-years-box {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background: var(--pl-red);
+  color: var(--pl-white);
+  padding: 22px 26px;
+  max-width: 260px;
+  z-index: 3;
+}
+
+.pl-years-num {
+  font-family: var(--font-display);
+  font-size: 2.65rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.pl-years-num span {
+  color: var(--pl-yellow);
 }
 
 /* ==========================================================================
@@ -1068,7 +1096,7 @@ h1, h2, h3, h4, .font-display {
    10. Footer
    ========================================================================== */
 .pl-footer {
-  background: var(--pl-navy-deep);
+  background: var(--pl-navy-footer);
   color: rgba(255, 255, 255, 0.85);
   padding: 72px 0 28px;
   position: relative;
@@ -1192,7 +1220,24 @@ h1, h2, h3, h4, .font-display {
   .pl-mobile-btn {
     display: inline-flex;
   }
-  .pl-hero-grid,
+  .pl-hero-grid {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .pl-hero-copy {
+    padding: 44px 24px 36px;
+  }
+  .pl-hero-media {
+    margin-left: 0;
+    clip-path: none;
+    min-height: 360px;
+  }
+  .pl-hero-media::before {
+    display: none;
+  }
+  .pl-hero-red-bar {
+    margin-left: 0;
+  }
   .pl-about-grid,
   .pl-values-grid,
   .pl-faq-grid,
@@ -1205,11 +1250,8 @@ h1, h2, h3, h4, .font-display {
   .pl-footer-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .pl-years-col {
-    order: 3;
-  }
-  .pl-values-copy {
-    padding: 40px 0 12px;
+  .pl-values-photo {
+    min-height: 340px;
   }
 }
 
@@ -1220,13 +1262,16 @@ h1, h2, h3, h4, .font-display {
   .pl-section {
     padding: 64px 0;
   }
-  .pl-hero-grid {
-    padding-top: 32px;
-    gap: 24px;
+  .pl-hero-copy {
+    padding: 36px 16px 28px;
     text-align: center;
   }
-  .pl-hero-copy {
-    padding-bottom: 10px;
+  .pl-hero-media {
+    min-height: 320px;
+  }
+  .pl-hero-photo-box {
+    position: relative;
+    height: 230px;
   }
   .pl-hero-actions,
   .pl-slide-dots,
@@ -1235,9 +1280,6 @@ h1, h2, h3, h4, .font-display {
   .pl-services-head {
     justify-content: center;
     text-align: center;
-  }
-  .pl-hero-photo-box {
-    height: 240px;
   }
   .pl-hero-red-bar {
     grid-template-columns: 1fr;
