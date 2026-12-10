@@ -7,12 +7,44 @@ function createEmcApp() {
   return {
     mobileMenu: false,
     scrolled: false,
+    activeSlide: 0,
+    slideTimer: null,
     activeStep: 0,
     safetyTab: 'certificazioni',
     portfolioFilter: 'tutti',
     openFaq: 0,
     quoteSubmitted: false,
     quoteError: '',
+
+    heroSlides: [
+      {
+        num: '01',
+        eyebrow: 'DAL 1954 · CATANIA & SUD ITALIA',
+        titleMain: 'Impianti & Manutenzione per ',
+        titleAccent: 'Carburanti, Gas e Criogenia.',
+        subtitle: 'Progettazione, costruzione e collaudo di impianti petroliferi, reti GPL/CNG/LNG, impianti elettrici ATEX e autocisterne nel polo di 4.600 mq a Catania.',
+        img: 'assets/img/real-sede-cryo.jpg',
+        alt: 'Sede operativa E.M.C. Manutenzione S.r.l. con autocisterna criogenica a Catania'
+      },
+      {
+        num: '02',
+        eyebrow: 'CENTRO AUTORIZZATO CRYO SERVICE',
+        titleMain: 'Assistenza & Ripristino Vuoto su ',
+        titleAccent: 'Impianti Criogenici.',
+        subtitle: 'Collaudi complessi su autobotti criogeniche per Ossigeno, Azoto e Argon, revisione pompe criogeniche e valvole di sicurezza.',
+        img: 'assets/img/cryogenics-plant.jpg',
+        alt: 'Collettori e valvole criogeniche per gas tecnici'
+      },
+      {
+        num: '03',
+        eyebrow: 'COSTRUTTORI METRICI & ATEX',
+        titleMain: 'Tarature, Prove SDT & ',
+        titleAccent: 'Revisioni Autobotti.',
+        subtitle: 'Controllo scintillografo, prove di tenuta con azoto e ultrasuoni, impianti elettrici ATEX, verifiche decennali GPL e revisioni periodiche.',
+        img: 'assets/img/tanker-workshop.jpg',
+        alt: 'Officina revisione e taratura autobotti E.M.C.'
+      }
+    ],
 
     workflowSteps: [
       {
@@ -136,6 +168,19 @@ function createEmcApp() {
       window.addEventListener('scroll', () => {
         this.scrolled = window.scrollY > 24;
       });
+      this.startAutoSlide();
+    },
+
+    startAutoSlide() {
+      if (this.slideTimer) clearInterval(this.slideTimer);
+      this.slideTimer = setInterval(() => {
+        this.activeSlide = (this.activeSlide + 1) % this.heroSlides.length;
+      }, 5000);
+    },
+
+    goToSlide(idx) {
+      this.activeSlide = idx;
+      this.startAutoSlide();
     },
 
     get filteredProjects() {

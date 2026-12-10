@@ -13,10 +13,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
 
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="assets/css/style.css?v=20261210j" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261210k" />
 
   <!-- app.js caricato PRIMA di Alpine.js -->
-  <script defer src="assets/js/app.js?v=20261210j"></script>
+  <script defer src="assets/js/app.js?v=20261210k"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
@@ -207,19 +207,19 @@
   </div>
 
   <main id="top">
-    <!-- 3. Hero Split-Screen con Divisione Diagonale a Metà -->
+    <!-- 3. Hero Split-Screen Desktop | Full-Screen Auto-Slider su Mobile -->
     <section class="hero-section">
       <div class="hero-left-pane">
         <div class="hero-left-content">
-          <span class="text-eyebrow text-eyebrow-boxed hero-reveal" style="color:var(--emc-yellow); border-color:rgba(248,240,64,0.35); background:rgba(248,240,64,0.10);">
+          <span class="text-eyebrow text-eyebrow-boxed hero-reveal" style="color:var(--emc-yellow); border-color:rgba(248,240,64,0.35); background:rgba(248,240,64,0.10);" x-text="heroSlides[activeSlide].eyebrow">
             DAL 1954 · CATANIA &amp; SUD ITALIA
           </span>
 
           <h1 class="hero-title hero-reveal">
-            Impianti &amp; Manutenzione per <span class="accent-line">Carburanti, Gas e Criogenia.</span>
+            <span x-text="heroSlides[activeSlide].titleMain">Impianti &amp; Manutenzione per </span><span class="accent-line" x-text="heroSlides[activeSlide].titleAccent">Carburanti, Gas e Criogenia.</span>
           </h1>
 
-          <p class="hero-subtitle hero-reveal">
+          <p class="hero-subtitle hero-reveal" x-text="heroSlides[activeSlide].subtitle">
             Progettazione, costruzione e collaudo di impianti petroliferi, reti GPL/CNG/LNG, impianti elettrici ATEX e autocisterne. Un polo industriale di oltre 4.600 mq a Catania al servizio delle principali compagnie energetiche.
           </p>
 
@@ -238,6 +238,17 @@
             </a>
           </div>
 
+          <div class="hero-slide-dots hero-reveal" aria-label="Selettore slide Hero">
+            <template x-for="(slide, idx) in heroSlides" :key="slide.num">
+              <button
+                type="button"
+                class="hero-slide-dot"
+                :class="{ 'is-active': activeSlide === idx }"
+                @click="goToSlide(idx)"
+                x-text="slide.num"></button>
+            </template>
+          </div>
+
           <div class="hero-trust-strip hero-reveal">
             <span class="hero-pill"><span class="hero-pill-dot"></span> Costruttori Metrici</span>
             <span class="hero-pill"><span class="hero-pill-dot"></span> Impianti ATEX &amp; Antincendio</span>
@@ -246,9 +257,9 @@
         </div>
       </div>
 
-      <!-- Pannello Destro con Taglio Diagonale -->
+      <!-- Pannello Destro con Taglio Diagonale (Desktop) / Sfondo Full-Bleed (Mobile) -->
       <div class="hero-visual-panel">
-        <img class="hero-visual-img" src="assets/img/real-sede-cryo.jpg" alt="Sede operativa E.M.C. Manutenzione S.r.l. con autocisterna criogenica a Catania" />
+        <img class="hero-visual-img" :src="heroSlides[activeSlide].img" :alt="heroSlides[activeSlide].alt" src="assets/img/real-sede-cryo.jpg" alt="Sede operativa E.M.C. Manutenzione S.r.l. con autocisterna criogenica a Catania" />
         <div class="hero-visual-scrim"></div>
 
         <aside class="hero-floating-card">
