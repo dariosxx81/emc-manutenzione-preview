@@ -80,6 +80,8 @@ button, input, select, textarea {
   max-width: 1240px;
   margin: 0 auto;
   padding: 0 24px;
+  position: relative;
+  z-index: 2;
 }
 
 /* Grid overflow protection */
@@ -144,6 +146,39 @@ h1, h2, h3, h4, .font-display {
   padding: 96px 0;
   position: relative;
   background: var(--pl-white);
+  overflow: hidden;
+}
+
+/* Watermark dinamico con linee curve del monogramma ai lati */
+.pl-swoosh-left::before,
+.pl-swoosh-right::after {
+  content: '';
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  background: url('../../../mockup/assets/img/monogramma.png') no-repeat center / contain;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.pl-swoosh-left::before {
+  left: -210px;
+  top: 50%;
+  transform: translateY(-50%) rotate(-16deg);
+  opacity: 0.065;
+}
+
+.pl-swoosh-right::after {
+  right: -210px;
+  top: 50%;
+  transform: translateY(-50%) rotate(22deg);
+  opacity: 0.065;
+}
+
+.pl-values-section.pl-swoosh-left::before,
+.pl-footer.pl-swoosh-right::after {
+  opacity: 0.09;
+  filter: brightness(1.35);
 }
 
 .pl-section-soft {
