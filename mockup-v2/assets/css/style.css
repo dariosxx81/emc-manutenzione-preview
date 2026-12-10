@@ -149,38 +149,6 @@ h1, h2, h3, h4, .font-display {
   overflow: hidden;
 }
 
-/* Watermark dinamico con linee curve del monogramma ai lati */
-.pl-swoosh-left::before,
-.pl-swoosh-right::after {
-  content: '';
-  position: absolute;
-  width: 520px;
-  height: 520px;
-  background: url('../../../mockup/assets/img/monogramma.png') no-repeat center / contain;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.pl-swoosh-left::before {
-  left: -210px;
-  top: 50%;
-  transform: translateY(-50%) rotate(-16deg);
-  opacity: 0.065;
-}
-
-.pl-swoosh-right::after {
-  right: -210px;
-  top: 50%;
-  transform: translateY(-50%) rotate(22deg);
-  opacity: 0.065;
-}
-
-.pl-values-section.pl-swoosh-left::before,
-.pl-footer.pl-swoosh-right::after {
-  opacity: 0.09;
-  filter: brightness(1.35);
-}
-
 .pl-section-soft {
   background-color: var(--pl-offwhite);
   background-image:
@@ -443,11 +411,7 @@ h1, h2, h3, h4, .font-display {
    2. Hero Full-Width Split 50/50 (Sinistra Testo Chiaro | Destra Foto Diagonale Full-Height)
    ========================================================================== */
 .pl-hero {
-  background-color: var(--pl-offwhite);
-  background-image:
-    linear-gradient(rgba(16, 40, 128, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(16, 40, 128, 0.045) 1px, transparent 1px);
-  background-size: 44px 44px;
+  background: var(--pl-white);
   position: relative;
   border-bottom: 1px solid var(--pl-border);
   overflow: hidden;
@@ -462,10 +426,31 @@ h1, h2, h3, h4, .font-display {
 }
 
 .pl-hero-copy {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
   padding: 64px 52px 64px max(24px, calc((100vw - 1240px) / 2 + 24px));
+  overflow: hidden;
+}
+
+.pl-hero-copy::before {
+  content: '';
+  position: absolute;
+  left: -90px;
+  bottom: -95px;
+  width: 420px;
+  height: 420px;
+  background: url('../../../mockup/assets/img/monogramma.png') no-repeat center / contain;
+  opacity: 0.085;
+  transform: rotate(-10deg);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pl-hero-copy > * {
+  position: relative;
+  z-index: 2;
 }
 
 .pl-hero-title {
@@ -809,15 +794,11 @@ h1, h2, h3, h4, .font-display {
    5. Blocco Blu EMC Valori & Qualità (2 Colonne Bilanciate — Zero Buco Bianco)
    ========================================================================== */
 .pl-values-section {
-  background-color: var(--pl-navy-deep);
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    radial-gradient(circle at 85% 20%, rgba(223, 63, 43, 0.16), transparent 45%);
-  background-size: 44px 44px, 44px 44px, 100% 100%;
+  background: var(--pl-navy-deep);
   color: var(--pl-white);
   position: relative;
   padding: 84px 0;
+  overflow: hidden;
 }
 
 .pl-values-grid {
@@ -1300,14 +1281,11 @@ h1, h2, h3, h4, .font-display {
    10. Footer
    ========================================================================== */
 .pl-footer {
-  background-color: var(--pl-navy-footer);
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 44px 44px;
+  background: var(--pl-navy-footer);
   color: rgba(255, 255, 255, 0.85);
-  padding: 72px 0 28px;
+  padding: 64px 0 24px;
   position: relative;
+  overflow: hidden;
 }
 
 .pl-footer-grid {
