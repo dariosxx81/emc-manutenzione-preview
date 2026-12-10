@@ -1233,7 +1233,7 @@ h1, h2, h3, h4, .font-display {
   box-shadow: var(--shadow-soft);
 }
 
-.check-badge {
+.check-item .check-badge {
   width: 34px;
   height: 34px;
   border-radius: 10px;
@@ -1244,7 +1244,9 @@ h1, h2, h3, h4, .font-display {
   justify-content: center;
   font-weight: 800;
   font-size: 0.85rem;
+  line-height: 1;
   flex-shrink: 0;
+  margin-top: 0;
 }
 
 .check-item strong {
@@ -1253,7 +1255,7 @@ h1, h2, h3, h4, .font-display {
   color: var(--emc-navy);
 }
 
-.check-item span {
+.check-item > div > span {
   display: block;
   font-size: 0.86rem;
   color: var(--emc-muted);
