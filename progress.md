@@ -8,6 +8,7 @@
 - **Menu Laterale Mobile (`.mobile-drawer`):** inserito `logo-light.png`, pulsante di chiusura SVG ad alto contrasto (`44x44`), blocco scroll body (`.menu-open`), `z-index: 9999` e icone social circolari (Facebook, Instagram, LinkedIn, Telefono).
 - **Footer & Top Bar Social:** sostituito il box bianco del footer con `logo-light.png` su fondo navy `#081238` e aggiunte le icone social nella prima colonna del footer (e nella top bar desktop).
 - **Fix Overflow Orizzontale Mobile (Contact Form & Pagina):** applicato `overflow-x: clip; max-width: 100%;` su `html, body, main, section, footer`, `min-width: 0` su tutti i figli grid (`.quote-grid > *`, `.form-grid-2 > *`, `.cert-pills-grid > *`, ecc.), `overflow-wrap: anywhere` su card/recapiti lunghi, `ellipsis` su `<select>` e wrapping sui pulsanti `.btn-emc`.
+- **Hero mobile riordinata (Foto in alto -> Box Cryo Service -> Dettagli & CTA):** su schermi `<= 1024px` la foto `real-sede-cryo.jpg` è posizionata in cima completamente libera senza overlay/scrim, seguita dal box `CRYO SERVICE` al centro (`position: static`) e dai dettagli/CTA Hero sotto.
 - **Deploy su GitHub Pages:** aggiornato `https://github.com/dariosxx81/emc-manutenzione-preview` (`main`) con URL live `https://dariosxx81.github.io/emc-manutenzione-preview/`.
 - **Nota verifica:** il controllo asset (`18` asset, `0` mancanti) e `node --check` (`exit: 0`) sono passati dopo l'ultima modifica; il test visivo nel browser Chrome DevTools a `390x844` non ha potuto connettersi (`DevToolsActivePort` ENOENT su Chrome host).
 

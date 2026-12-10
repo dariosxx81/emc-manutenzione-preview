@@ -1705,26 +1705,39 @@ h1, h2, h3, h4, .font-display {
     display: inline-flex;
   }
   .hero-section {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
     min-height: auto;
   }
-  .hero-left-pane {
-    justify-content: center;
-    padding: 48px 24px 44px;
-  }
   .hero-visual-panel {
+    order: 1;
+    display: flex;
+    flex-direction: column;
     margin-left: 0;
     clip-path: none;
-    min-height: 360px;
+    min-height: auto;
+    background: var(--emc-navy-deep);
   }
-  .hero-visual-panel::before {
+  .hero-visual-panel::before,
+  .hero-visual-scrim {
     display: none;
   }
+  .hero-visual-img {
+    height: 260px;
+    width: 100%;
+    object-fit: cover;
+    border-bottom: 3px solid var(--emc-red);
+  }
   .hero-floating-card {
-    right: 16px;
-    left: 16px;
-    bottom: 16px;
+    position: static;
+    margin: 18px 24px 0;
     max-width: none;
+    background: rgba(13, 27, 76, 0.92);
+  }
+  .hero-left-pane {
+    order: 2;
+    justify-content: center;
+    padding: 28px 24px 44px;
   }
   .about-grid,
   .workflow-grid,
@@ -1751,8 +1764,15 @@ h1, h2, h3, h4, .font-display {
   .section-pad {
     padding: 64px 0;
   }
+  .hero-visual-img {
+    height: 230px;
+  }
+  .hero-floating-card {
+    margin: 16px 16px 0;
+    padding: 16px;
+  }
   .hero-left-pane {
-    padding: 40px 16px 36px;
+    padding: 26px 16px 38px;
   }
   .hero-title {
     font-size: clamp(1.85rem, 7.5vw, 2.5rem);
