@@ -6,23 +6,23 @@
 
 :root {
   --pl-white: #FFFFFF;
-  --pl-offwhite: #F4F7FB;
-  --pl-surface: #EAF0F8;
+  --pl-offwhite: #F4F6F9;
+  --pl-surface: #E9EEF5;
   --pl-navy: #102880;
-  --pl-navy-deep: #102880;
-  --pl-navy-ink: #102880;
-  --pl-navy-footer: #0B1D5E;
-  --pl-red: #F05038;
-  --pl-red-dark: #D63E27;
-  --pl-yellow: #F8F040;
+  --pl-navy-deep: #0E2356;
+  --pl-navy-ink: #0E2356;
+  --pl-navy-footer: #0A1A42;
+  --pl-red: #DF3F2B;
+  --pl-red-dark: #C2311F;
+  --pl-yellow: #F2E23B;
   --pl-ink: #1E293B;
-  --pl-muted: #475569;
-  --pl-border: #DCE4F0;
+  --pl-muted: #526074;
+  --pl-border: #E2E8F0;
 
   --font-display: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --shadow-card: 0 14px 36px -12px rgba(16, 40, 128, 0.10);
+  --shadow-card: 0 14px 36px -12px rgba(14, 35, 86, 0.09);
 }
 
 *, *::before, *::after {
@@ -424,27 +424,15 @@ h1, h2, h3, h4, .font-display {
   background: var(--pl-navy);
 }
 
-/* Right Hero Full-Height Diagonal Cut Photo + Red Contact Bar */
+/* Right Hero Full-Height Sharp Architectural Photo + Red Contact Bar */
 .pl-hero-media {
   position: relative;
   min-height: 580px;
-  margin-left: -4%;
-  clip-path: polygon(9% 0, 100% 0, 100% 100%, 0 100%);
-  background: var(--pl-navy);
+  background: var(--pl-navy-deep);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   overflow: hidden;
-}
-
-.pl-hero-media::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, var(--pl-red) 0%, var(--pl-yellow) 100%);
-  clip-path: polygon(9% 0, 10.2% 0, 1.2% 100%, 0 100%);
-  z-index: 4;
-  pointer-events: none;
 }
 
 .pl-hero-photo-box {
@@ -464,19 +452,130 @@ h1, h2, h3, h4, .font-display {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(16, 40, 128, 0.08) 0%, rgba(16, 40, 128, 0.42) 100%);
+  background: linear-gradient(180deg, rgba(14, 35, 86, 0.04) 0%, rgba(14, 35, 86, 0.25) 100%);
 }
 
 .pl-hero-red-bar {
   position: relative;
   z-index: 5;
-  margin-left: 10%;
   background: var(--pl-red);
   color: var(--pl-white);
-  padding: 20px 28px;
+  padding: 22px 30px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 18px;
+}
+
+/* ==========================================================================
+   Project Detail 4-Quadrant Overlap Grid (PetroLink Signature)
+   ========================================================================== */
+.pl-detail-top {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  background: var(--pl-white);
+}
+
+.pl-detail-intro {
+  padding: 56px 48px 56px max(24px, calc((100vw - 1240px) / 2 + 24px));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.pl-detail-hero-photo {
+  position: relative;
+  min-height: 440px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: var(--pl-offwhite);
+}
+
+.pl-detail-hero-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pl-detail-bottom {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+}
+
+.pl-detail-about {
+  background: var(--pl-navy-deep);
+  color: var(--pl-white);
+  padding: 56px 48px 64px max(24px, calc((100vw - 1240px) / 2 + 24px));
+}
+
+.pl-detail-about h2 {
+  font-size: 1.35rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding-bottom: 12px;
+  border-bottom: 3px solid var(--pl-red);
+  display: inline-block;
+  margin-bottom: 22px;
+}
+
+.pl-detail-meta-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.pl-detail-meta-white {
+  background: var(--pl-white);
+  padding: 40px 44px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: end;
+  position: relative;
+}
+
+.pl-detail-meta-gray {
+  background: var(--pl-offwhite);
+  padding: 36px 44px 48px;
+  flex: 1;
+  display: grid;
+  gap: 16px;
+}
+
+.pl-detail-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--pl-navy-ink);
+}
+
+.pl-detail-check::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: var(--pl-red);
+  transform: rotate(45deg);
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1024px) {
+  .pl-detail-top,
+  .pl-detail-bottom {
+    grid-template-columns: 1fr;
+  }
+  .pl-detail-intro,
+  .pl-detail-about,
+  .pl-detail-meta-white,
+  .pl-detail-meta-gray {
+    padding: 36px 20px;
+  }
+  .pl-detail-meta-white {
+    grid-template-columns: 1fr;
+  }
 }
 
 .pl-hero-bar-item {

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scheda Intervento | E.M.C. Manutenzione S.r.l. — Catania</title>
+  <meta name="description" content="Scheda tecnica di dettaglio intervento E.M.C. Manutenzione S.r.l.: Area Criogenica Cryo Service, impianti carburanti, tubazioni KPS/UPP e impianti ATEX." />
+  <link rel="icon" type="image/png" href="../mockup/assets/img/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/style.css?v=20261210v2c" />
+  <script defer src="assets/js/app.js?v=20261210v2c"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
+</head>
+<body x-data="petroEmcApp()" :class="{ 'menu-open': mobileMenu }">
+
+  <header class="pl-header">
+    <div class="container pl-header-inner">
+      <a href="index.html" class="pl-logo-link" aria-label="E.M.C. Manutenzione S.r.l. Home">
+        <img src="../mockup/assets/img/logo.png" alt="Logo E.M.C. Manutenzione S.r.l." />
+      </a>
+      <nav aria-label="Navigazione principale" style="display:flex; align-items:center;">
+        <ul class="pl-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#azienda">Azienda</a></li>
+          <li><a href="index.html#divisioni">Divisioni</a></li>
+          <li><a href="progetto.html" class="is-active">Progetti</a></li>
+          <li><a href="contatti.html">Contatti</a></li>
+        </ul>
+      </nav>
+      <a href="contatti.html#modulo-contatti" class="pl-header-cta">Richiedi Preventivo</a>
+      <button type="button" class="pl-mobile-btn" @click="mobileMenu = true" aria-label="Apri menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="pl-drawer" x-show="mobileMenu" x-transition.opacity x-cloak role="dialog" aria-modal="true">
+    <div class="pl-drawer-head">
+      <img src="../mockup/assets/img/logo-light.png" alt="E.M.C. Manutenzione S.r.l." class="pl-drawer-logo" />
+      <button type="button" class="pl-drawer-close" @click="mobileMenu = false" aria-label="Chiudi menu">✕</button>
+    </div>
+    <nav class="pl-drawer-nav">
+      <a href="index.html">Home</a>
+      <a href="index.html#divisioni">Divisioni &amp; Servizi</a>
+      <a href="progetto.html" style="color:var(--pl-yellow);">Scheda Progetto</a>
+      <a href="contatti.html">Contatti &amp; Sedi</a>
+    </nav>
+  </div>
+
+  <main>
+    <!-- Griglia 4 Quadranti sovrapposti (stile PetroLink Detail) -->
+    <section class="pl-detail-top">
+      <div class="pl-detail-intro">
+        <div style="font-size:0.8rem; color:var(--pl-muted); margin-bottom:14px;">
+          <a href="index.html">Home</a> &nbsp;·&nbsp; <a href="index.html#realizzazioni">Progetti</a> &nbsp;·&nbsp; <strong style="color:var(--pl-navy-ink);">Dettaglio</strong>
+        </div>
+        <h1 class="pl-hero-title" style="margin-top:0;">Area Criogenica &amp; Revisione Autocisterne</h1>
+        <p class="pl-lead">
+          Polo specialistico autorizzato CRYO SERVICE presso la sede operativa di Catania per collaudi complessi, revisione pompe criogeniche e ripristino del vuoto su autobotti destinate al trasporto di Ossigeno, Azoto e Argon.
+        </p>
+      </div>
+
+      <div class="pl-detail-hero-photo pixel-cluster">
+        <div class="px-corner px-tr"><span></span><span></span><span></span></div>
+        <img src="../mockup/assets/img/cryogenics-plant.jpg" alt="Collettori e valvole criogeniche ad alta specializzazione" />
+        <div class="pl-hero-red-bar">
+          <div class="pl-hero-bar-item">
+            <span class="pl-hero-bar-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <div>
+              <strong style="display:block; font-family:var(--font-display); font-size:0.76rem;">Sede Operativa</strong>
+              <span>Zona Industriale, Catania</span>
+            </div>
+          </div>
+          <div class="pl-hero-bar-item">
+            <span class="pl-hero-bar-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            <div>
+              <strong style="display:block; font-family:var(--font-display); font-size:0.76rem;">Partnership</strong>
+              <span>Centro Autorizzato CRYO SERVICE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pl-detail-bottom">
+      <div class="pl-detail-about">
+        <h2>Descrizione Intervento</h2>
+        <p style="color:rgba(255,255,255,0.85); font-size:0.95rem; margin:0 0 16px;">
+          In un'ottica di espansione e specializzazione, E.M.C. Manutenzione S.r.l. ha strutturato un'area dedicata alle autobotti criogeniche per il trasporto di gas tecnici vitali quali Ossigeno, Azoto e Argon.
+        </p>
+        <p style="color:rgba(255,255,255,0.85); font-size:0.95rem; margin:0 0 16px;">
+          Grazie al partenariato strategico con CRYO SERVICE, applichiamo procedure rigorose di controllo su ogni componente: dalle verifiche strutturali e collaudi complessi fino alla revisione completa delle pompe criogeniche e al ripristino del vuoto nell'intercapedine della cisterna.
+        </p>
+        <p style="color:rgba(255,255,255,0.85); font-size:0.95rem; margin:0;">
+          Tutti gli interventi sono eseguiti presso il nostro polo di oltre 4.600 mq a Catania da personale formato e qualificato, garantendo tempi rapidi di fermo mezzo e piena tracciabilità documentale.
+        </p>
+      </div>
+
+      <div class="pl-detail-meta-col">
+        <div class="pl-detail-meta-white pixel-cluster">
+          <div class="px-corner px-br"><span></span><span></span><span></span></div>
+          <div>
+            <div style="font-size:0.78rem; font-weight:700; color:var(--pl-navy-ink); text-transform:uppercase;">Categoria</div>
+            <div style="color:var(--pl-muted); margin-top:4px;">Gas Criogenici &amp; Autocisterne Speciali</div>
+
+            <div style="font-size:0.78rem; font-weight:700; color:var(--pl-navy-ink); text-transform:uppercase; margin-top:18px;">Copertura</div>
+            <div style="color:var(--pl-muted); margin-top:4px;">Sicilia e Tutto il Sud Italia</div>
+          </div>
+          <div>
+            <div style="font-family:var(--font-display); font-size:1.35rem; font-weight:800; color:var(--pl-navy-ink); line-height:1.25;">
+              Operativi dal 1954<br />
+              <span style="color:var(--pl-red);">4.600 mq Catania</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pl-detail-meta-gray">
+          <div class="pl-detail-check">Collaudi complessi su cisterne criogeniche per Ossigeno, Azoto e Argon</div>
+          <div class="pl-detail-check">Revisione completa pompe criogeniche, valvole di sicurezza e collettori</div>
+          <div class="pl-detail-check">Verifica strumentale e ripristino del vuoto nell'intercapedine della cisterna</div>
+          <div class="pl-detail-check">Taratura metrica misuratori e gestione scadenze periodiche triennali/esennali</div>
+
+          <div style="margin-top:14px;">
+            <a href="contatti.html#modulo-contatti" class="pl-btn pl-btn-red">Richiedi Intervento Criogenico</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pl-footer">
+    <div class="container">
+      <div class="pl-footer-bottom" style="margin-top:0; padding-top:0; border-top:none;">
+        <span>© 2026 E.M.C. Manutenzione S.r.l. — P.IVA 04587100878 · Catania</span>
+        <a href="index.html" style="color:var(--pl-yellow);">← Torna alla Home V2</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
