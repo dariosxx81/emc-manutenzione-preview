@@ -387,8 +387,15 @@ h1, h2, h3, h4, .font-display {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  height: 76px;
+  gap: 20px;
+  height: 82px;
+}
+
+.nav-right-group {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-left: auto;
 }
 
 .brand-logo {
@@ -399,10 +406,21 @@ h1, h2, h3, h4, .font-display {
 }
 
 .brand-logo img {
-  height: 44px;
+  height: 54px;
   width: auto;
-  max-width: 240px;
+  max-width: 290px;
   object-fit: contain;
+}
+
+.nav-desktop-cta {
+  padding: 7px 8px 7px 18px;
+  font-size: 0.78rem;
+  gap: 9px;
+}
+
+.nav-desktop-cta .btn-icon-badge {
+  width: 28px;
+  height: 28px;
 }
 
 .nav-links {
@@ -1891,6 +1909,13 @@ h1, h2, h3, h4, .font-display {
 @media (max-width: 680px) {
   .container {
     padding: 0 16px;
+  }
+  .navbar-inner {
+    height: 74px;
+  }
+  .brand-logo img {
+    height: 46px;
+    max-width: 240px;
   }
   .section-pad {
     padding: 64px 0;

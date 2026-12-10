@@ -13,10 +13,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
 
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="assets/css/style.css?v=20261210k" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261210l" />
 
   <!-- app.js caricato PRIMA di Alpine.js -->
-  <script defer src="assets/js/app.js?v=20261210k"></script>
+  <script defer src="assets/js/app.js?v=20261210l"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
@@ -137,27 +137,29 @@
         <img src="assets/img/logo.png" alt="Logo E.M.C. Manutenzione S.r.l." />
       </a>
 
-      <nav aria-label="Navigazione principale">
-        <ul class="nav-links">
-          <li><a href="#azienda">Azienda</a></li>
-          <li><a href="#divisioni">Divisioni</a></li>
-          <li><a href="#settori">Settori</a></li>
-          <li><a href="#certificazioni">Certificazioni &amp; Corsi</a></li>
-          <li><a href="#realizzazioni">Realizzazioni</a></li>
-          <li><a href="#contatti">Contatti</a></li>
-        </ul>
-      </nav>
+      <div class="nav-right-group">
+        <nav aria-label="Navigazione principale">
+          <ul class="nav-links">
+            <li><a href="#azienda">Azienda</a></li>
+            <li><a href="#divisioni">Divisioni</a></li>
+            <li><a href="#settori">Settori</a></li>
+            <li><a href="#certificazioni">Certificazioni &amp; Corsi</a></li>
+            <li><a href="#realizzazioni">Realizzazioni</a></li>
+            <li><a href="#contatti">Contatti</a></li>
+          </ul>
+        </nav>
 
-      <div class="nav-actions">
-        <a href="#preventivo" class="btn-emc btn-emc-primary nav-desktop-cta">
-          <span>Richiedi Preventivo</span>
-          <span class="btn-icon-badge" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-          </span>
-        </a>
-        <button type="button" class="mobile-toggle" @click="mobileMenu = true" aria-label="Apri menu">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        </button>
+        <div class="nav-actions">
+          <a href="#preventivo" class="btn-emc btn-emc-primary nav-desktop-cta">
+            <span>Richiedi Preventivo</span>
+            <span class="btn-icon-badge" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </a>
+          <button type="button" class="mobile-toggle" @click="mobileMenu = true" aria-label="Apri menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+        </div>
       </div>
     </div>
   </header>
