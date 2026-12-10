@@ -253,8 +253,49 @@ h1, h2, h3, h4, .font-display {
 }
 
 /* ==========================================================================
-   1. Header Bianco Pulito + Pulsante Squadrato a Destra
+   1. Top Header Bar Blu (Orari da un lato | Social dall'altro) & Header Bianco
    ========================================================================== */
+.pl-topbar {
+  background: var(--pl-navy);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.8rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.pl-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 42px;
+  padding: 6px 0;
+  flex-wrap: wrap;
+}
+
+.pl-topbar-hours {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-weight: 500;
+}
+
+.pl-topbar-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.pl-topbar-item:hover {
+  color: var(--pl-yellow);
+}
+
+.pl-social-btn-sm {
+  width: 28px;
+  height: 28px;
+}
+
 .pl-header {
   position: sticky;
   top: 0;
@@ -1381,6 +1422,17 @@ h1, h2, h3, h4, .font-display {
 @media (max-width: 680px) {
   .container {
     padding: 0 16px;
+  }
+  .pl-topbar-inner {
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+    padding: 8px 0;
+  }
+  .pl-topbar-hours {
+    justify-content: center;
+    gap: 10px;
+    font-size: 0.74rem;
   }
   .pl-header-inner {
     min-height: 76px;
