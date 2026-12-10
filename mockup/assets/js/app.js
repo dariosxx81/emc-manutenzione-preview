@@ -17,26 +17,26 @@ function createEmcApp() {
     workflowSteps: [
       {
         num: '01',
-        title: 'Sopralluogo & Diagnosi Tecnica',
-        desc: 'Analisi in sito su impianti carburanti, depositi GPL/CNG/LNG, linee criogeniche o flotte autocisterne con rilievo strumentale e verifica conformità.',
+        title: 'Sopralluogo & Diagnosi',
+        desc: 'Analisi in sito su impianti carburanti, reti gas, linee criogeniche o flotte autocisterne con rilievo strumentale e verifica conformità.',
         deliverable: 'Relazione tecnica di stato e mappatura criticità'
       },
       {
         num: '02',
-        title: 'Progettazione & Pianificazione Sicurezza',
-        desc: 'Definizione materiali certificati (acciaio elettrosaldato, KPS/UPP, componenti ATEX), procedure di bonifica e cronoprogramma per ridurre i fermi impianto.',
+        title: 'Progetto & Sicurezza',
+        desc: 'Scelta materiali certificati (acciaio, KPS/UPP, componenti ATEX), procedure di bonifica e piano operativo per ridurre i fermi.',
         deliverable: 'Piano operativo certificato e distinta materiali'
       },
       {
         num: '03',
-        title: 'Esecuzione, Posa & Ripristino',
-        desc: 'Installazione e manutenzione eseguita da tecnici formati dalle case costruttrici, incluse saldature certificate, revisioni pompe e ripristino vuoto criogenico.',
+        title: 'Posa & Manutenzione',
+        desc: 'Installazione e ripristino eseguiti da tecnici formati dai costruttori, incluse saldature certificate e revisione pompe criogeniche.',
         deliverable: 'Intervento completato a regola d’arte'
       },
       {
         num: '04',
-        title: 'Collaudo, Taratura & Documentazione',
-        desc: 'Prove di tenuta con azoto e ultrasuoni SDT, controllo scintillografo, taratura metrica e rilascio della documentazione per verifiche triennali/esennali/decennali.',
+        title: 'Collaudo & Taratura',
+        desc: 'Prove di tenuta con azoto e ultrasuoni SDT, scintillografo, taratura metrica e verbali per verifiche triennali, esennali e decennali.',
         deliverable: 'Verbali di collaudo e conformità normativa'
       }
     ],
