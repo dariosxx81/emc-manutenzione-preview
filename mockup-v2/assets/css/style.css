@@ -1410,7 +1410,9 @@ h1, h2, h3, h4, .font-display {
     position: relative;
     display: flex;
     flex-direction: column;
-    min-height: auto;
+    height: calc(100vh - 114px);
+    height: calc(100svh - 114px);
+    min-height: 540px;
   }
   .pl-hero-media {
     display: contents;
@@ -1427,7 +1429,8 @@ h1, h2, h3, h4, .font-display {
   .pl-hero-copy {
     position: relative;
     z-index: 3;
-    height: 460px;
+    flex: 1;
+    height: auto;
     padding: 36px 24px;
     text-align: center;
     align-items: center;
@@ -1529,7 +1532,8 @@ h1, h2, h3, h4, .font-display {
     padding: 64px 0;
   }
   .pl-hero-copy {
-    height: 450px;
+    flex: 1;
+    height: auto;
     padding: 28px 16px;
     text-align: center;
   }
