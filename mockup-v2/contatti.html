@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contatti &amp; Sedi | E.M.C. Manutenzione S.r.l. — Catania</title>
+  <meta name="description" content="Contatta E.M.C. Manutenzione S.r.l. a Catania: sede operativa in Via Filippo Anfuso snc (Zona Industriale), sede legale in Viale Vittorio Veneto 122, telefono 095 816 3627, email e modulo preventivi B2B." />
+  <link rel="icon" type="image/png" href="../mockup/assets/img/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/style.css?v=20261210v2" />
+  <script defer src="assets/js/app.js?v=20261210v2"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+</head>
+<body x-data="petroEmcApp()" :class="{ 'menu-open': mobileMenu }">
+
+  <!-- Header Bianco Pulito -->
+  <header class="pl-header">
+    <div class="container pl-header-inner">
+      <a href="index.html" class="pl-logo-link" aria-label="E.M.C. Manutenzione S.r.l. Home">
+        <img src="../mockup/assets/img/logo.png" alt="Logo E.M.C. Manutenzione S.r.l." />
+      </a>
+
+      <nav aria-label="Navigazione principale" style="display:flex; align-items:center;">
+        <ul class="pl-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#azienda">Azienda</a></li>
+          <li><a href="index.html#divisioni">Divisioni</a></li>
+          <li><a href="index.html#realizzazioni">Progetti</a></li>
+          <li><a href="contatti.html" class="is-active">Contatti</a></li>
+        </ul>
+      </nav>
+
+      <a href="#modulo-contatti" class="pl-header-cta">Richiedi Preventivo</a>
+
+      <button type="button" class="pl-mobile-btn" @click="mobileMenu = true" aria-label="Apri menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="pl-drawer" x-show="mobileMenu" x-transition.opacity x-cloak role="dialog" aria-modal="true" aria-label="Menu mobile">
+    <div class="pl-drawer-head">
+      <img src="../mockup/assets/img/logo-light.png" alt="E.M.C. Manutenzione S.r.l." class="pl-drawer-logo" />
+      <button type="button" class="pl-drawer-close" @click="mobileMenu = false" aria-label="Chiudi menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <nav class="pl-drawer-nav">
+      <a href="index.html">Home</a>
+      <a href="index.html#azienda">Azienda dal 1954</a>
+      <a href="index.html#divisioni">Divisioni &amp; Servizi</a>
+      <a href="index.html#realizzazioni">Interventi &amp; Progetti</a>
+      <a href="contatti.html" style="color:var(--pl-yellow);">Contatti &amp; Sedi</a>
+    </nav>
+    <div style="margin-top:auto; display:grid; gap:14px; font-size:0.86rem; color:rgba(255,255,255,0.8);">
+      <div>Via Filippo Anfuso snc · Blocco Palma 1, 2 · Catania · Tel. 095 816 3627</div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Banner Scuro Pagina Interna (PetroLink Style) -->
+    <section class="pl-page-banner pixel-cluster">
+      <div class="pl-page-banner-bg" style="background-image:url('../mockup/assets/img/real-piazzale-gpl.jpg');"></div>
+      <div class="px-corner px-tr"><span></span><span></span><span></span></div>
+      <div class="px-corner px-bl"><span></span><span></span><span></span></div>
+
+      <div class="container" style="position:relative; z-index:2;">
+        <div style="font-size:0.82rem; color:rgba(255,255,255,0.75); margin-bottom:10px;">
+          <a href="index.html" style="color:var(--pl-yellow);">Home</a> &nbsp;/&nbsp; Contatti &amp; Sedi
+        </div>
+        <h1 class="pl-hero-title" style="color:#fff; margin-top:0;">Contatti &amp; Sedi Operative</h1>
+        <p style="color:rgba(255,255,255,0.84); max-width:560px; margin-top:12px;">
+          Ufficio tecnico, officine collaudo cisterne e assistenza su impianti in Sicilia e Sud Italia.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3 Card Sedi, Dati Societari & Recapiti -->
+    <section class="pl-section">
+      <div class="container">
+        <div class="pl-contact-grid">
+          <div class="pl-contact-card pixel-cluster">
+            <div class="px-corner px-tr"><span></span><span></span><span></span></div>
+            <span class="pl-eyebrow">Polo Industriale</span>
+            <h2 style="font-size:1.25rem; color:var(--pl-navy-ink); margin:12px 0 10px;">Sede Operativa Catania</h2>
+            <p style="color:var(--pl-muted); font-size:0.92rem; margin:0;">
+              <strong>Via Filippo Anfuso snc</strong><br />
+              Blocco Palma 1, 2 – Zona Industriale<br />
+              95121 Catania (CT)<br /><br />
+              Area di oltre 4.600 mq (1.500 mq coperti) per allestimenti, revisioni autobotti e Area Cryo Service.
+            </p>
+          </div>
+
+          <div class="pl-contact-card pixel-cluster">
+            <div class="px-corner px-tr"><span></span><span></span><span></span></div>
+            <span class="pl-eyebrow">Sede Amministrativa</span>
+            <h2 style="font-size:1.25rem; color:var(--pl-navy-ink); margin:12px 0 10px;">Sede Legale &amp; Dati</h2>
+            <p style="color:var(--pl-muted); font-size:0.92rem; margin:0;">
+              <strong>Viale Vittorio Veneto 122</strong><br />
+              95127 Catania (CT)<br /><br />
+              <strong>P.IVA:</strong> 04587100878<br />
+              <strong>REA:</strong> CT-305833<br />
+              <strong>PEC:</strong> fratellimanno.snc@pec.it
+            </p>
+          </div>
+
+          <div class="pl-contact-card pixel-cluster" style="background:var(--pl-navy-deep); color:#fff;">
+            <div class="px-corner px-tr"><span></span><span></span><span></span></div>
+            <span class="pl-eyebrow" style="color:var(--pl-yellow);">Canali Diretti</span>
+            <h2 style="font-size:1.25rem; color:#fff; margin:12px 0 10px;">Telefono, Email &amp; Orari</h2>
+            <p style="color:rgba(255,255,255,0.82); font-size:0.92rem; margin:0;">
+              <strong>Tel:</strong> <a href="tel:0958163627" style="color:var(--pl-yellow);">095 816 3627</a><br />
+              <strong>Fax:</strong> 095 816 3469<br />
+              <strong>Email:</strong> <a href="mailto:emcmanutenzione@emcmanutenzione.it">emcmanutenzione@emcmanutenzione.it</a><br /><br />
+              <strong>Orari di apertura:</strong><br />
+              Lun–Ven: 07:00–13:00 / 14:30–18:00
+            </p>
+          </div>
+        </div>
+
+        <!-- Mappa Zona Industriale Catania -->
+        <div class="pixel-cluster" style="margin-top:40px; border:1px solid var(--pl-border); height:340px; background:var(--pl-offwhite);">
+          <div class="px-corner px-tr"><span></span><span></span><span></span></div>
+          <iframe
+            title="Mappa Sede Operativa E.M.C. Manutenzione S.r.l. Catania"
+            src="https://www.google.com/maps?q=Via+Filippo+Anfuso+Catania&output=embed"
+            width="100%"
+            height="100%"
+            style="border:0; display:block;"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modulo Contatti & Preventivo B2B -->
+    <section id="modulo-contatti" class="pl-section pl-section-soft">
+      <div class="container pl-quote-grid">
+        <aside class="pl-quote-aside pixel-cluster">
+          <div class="px-corner px-tr"><span></span><span></span><span></span></div>
+          <div>
+            <span class="pl-eyebrow" style="color:var(--pl-yellow);">Assistenza Tecnica</span>
+            <h2 class="pl-title" style="color:#fff; font-size:1.85rem;">Scrivici per preventivi, collaudi o corsi.</h2>
+            <p style="color:rgba(255,255,255,0.8); font-size:0.94rem; margin-top:14px;">
+              Indica la divisione di interesse e le eventuali verifiche o certificazioni necessarie per il tuo impianto o veicolo.
+            </p>
+          </div>
+
+          <div style="margin-top:24px;">
+            <strong style="color:var(--pl-yellow); display:block; margin-bottom:10px; font-size:0.86rem;">Canali Social</strong>
+            <div class="pl-socials">
+              <a href="#modulo-contatti" class="pl-social-btn" aria-label="Facebook">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V11H8v3h2v7h3v-7h2.5l.5-3H13V9.5c0-.28.22-.5.5-.5z"/></svg>
+              </a>
+              <a href="#modulo-contatti" class="pl-social-btn" aria-label="Instagram">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              </a>
+              <a href="#modulo-contatti" class="pl-social-btn" aria-label="LinkedIn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"/></svg>
+              </a>
+              <a href="tel:0958163627" class="pl-social-btn" aria-label="Telefono">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </a>
+            </div>
+          </div>
+        </aside>
+
+        <div class="pl-quote-form">
+          <template x-if="!quoteSubmitted">
+            <form @submit.prevent="submitQuote">
+              <h3 style="font-size:1.35rem; color:var(--pl-navy-ink); margin-bottom:20px;">Invia Messaggio / Richiesta Preventivo</h3>
+
+              <div class="pl-form-2">
+                <div class="pl-field">
+                  <label for="c-azienda">Ragione Sociale *</label>
+                  <input id="c-azienda" type="text" x-model="quoteForm.azienda" placeholder="Es. Trasporti Energetici S.r.l." required />
+                </div>
+                <div class="pl-field">
+                  <label for="c-referente">Referente</label>
+                  <input id="c-referente" type="text" x-model="quoteForm.referente" placeholder="Es. Ing. Marco Rossi" />
+                </div>
+              </div>
+
+              <div class="pl-form-2">
+                <div class="pl-field">
+                  <label for="c-email">Email Aziendale *</label>
+                  <input id="c-email" type="email" x-model="quoteForm.email" placeholder="nome@azienda.it" required />
+                </div>
+                <div class="pl-field">
+                  <label for="c-tel">Telefono</label>
+                  <input id="c-tel" type="tel" x-model="quoteForm.telefono" placeholder="+39 095 ..." />
+                </div>
+              </div>
+
+              <div class="pl-field">
+                <label>Certificazioni, Abilitazioni &amp; Corsi Richiesti</label>
+                <div class="pl-cert-grid">
+                  <template x-for="cert in certificazioniOptions" :key="cert">
+                    <button type="button" class="pl-cert-btn" :class="{ 'is-selected': quoteForm.certificazioni.includes(cert) }" @click="toggleCert(cert)">
+                      <span class="pl-cert-box" x-text="quoteForm.certificazioni.includes(cert) ? '✓' : ''"></span>
+                      <span x-text="cert"></span>
+                    </button>
+                  </template>
+                </div>
+              </div>
+
+              <div class="pl-field">
+                <label for="c-note">Messaggio</label>
+                <textarea id="c-note" rows="4" x-model="quoteForm.note" placeholder="Descrivi la tua richiesta..."></textarea>
+              </div>
+
+              <p x-show="quoteError" x-text="quoteError" style="color:var(--pl-red); font-weight:600; font-size:0.86rem; margin:0 0 12px;"></p>
+
+              <button type="submit" class="pl-btn pl-btn-red" style="width:100%;">Invia Richiesta</button>
+            </form>
+          </template>
+
+          <template x-if="quoteSubmitted">
+            <div style="text-align:center; padding:32px 16px;">
+              <h3 style="color:var(--pl-navy-ink);">Richiesta registrata (Anteprima)</h3>
+              <p style="color:var(--pl-muted); margin-top:8px;">
+                Grazie <strong x-text="quoteForm.azienda"></strong>: il modulo è pronto per l'invio lato server PHP.
+              </p>
+              <button type="button" class="pl-btn pl-btn-navy" style="margin-top:16px;" @click="quoteSubmitted = false">Nuovo Messaggio</button>
+            </div>
+          </template>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="pl-footer">
+    <div class="container">
+      <div class="pl-footer-grid">
+        <div>
+          <img src="../mockup/assets/img/logo-light.png" alt="E.M.C. Manutenzione S.r.l." class="pl-footer-logo" />
+          <p style="margin-top:16px; font-size:0.88rem; color:rgba(255,255,255,0.78);">
+            Dal 1954 progettazione, costruzione, manutenzione e collaudo impianti carburanti, gas, criogenia e veicoli speciali nel Sud Italia.
+          </p>
+          <p style="font-size:0.82rem; color:rgba(255,255,255,0.65);">
+            P.IVA: 04587100878 · REA: CT-305833 · PEC: fratellimanno.snc@pec.it
+          </p>
+        </div>
+
+        <div>
+          <div class="pl-footer-title">Navigazione</div>
+          <ul class="pl-footer-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#azienda">Azienda dal 1954</a></li>
+            <li><a href="index.html#divisioni">Divisioni &amp; Servizi</a></li>
+            <li><a href="index.html#realizzazioni">Progetti &amp; Officina</a></li>
+            <li><a href="contatti.html">Contatti &amp; Sedi</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="pl-footer-title">Sedi Catania</div>
+          <ul class="pl-footer-list">
+            <li><strong>Sede Operativa:</strong><br />Via Filippo Anfuso snc (Blocco Palma 1, 2 – Zona Industriale), 95121 Catania (CT)</li>
+            <li><strong>Sede Legale:</strong><br />Viale Vittorio Veneto 122, 95127 Catania (CT)</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="pl-footer-title">Contatti &amp; Orari</div>
+          <ul class="pl-footer-list">
+            <li><a href="tel:0958163627">Tel: 095 816 3627</a></li>
+            <li>Fax: 095 816 3469</li>
+            <li><a href="mailto:emcmanutenzione@emcmanutenzione.it">emcmanutenzione@emcmanutenzione.it</a></li>
+            <li><strong>Orari:</strong> Lun–Ven<br />07:00–13:00 / 14:30–18:00</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pl-footer-bottom">
+        <span>© 2026 E.M.C. Manutenzione S.r.l. — Tutti i diritti riservati.</span>
+        <span>Catania · Impianti Carburanti, Gas, Criogenia &amp; Autobotti dal 1954</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
