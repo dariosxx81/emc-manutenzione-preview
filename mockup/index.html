@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E.M.C. Manutenzione S.r.l. | Impianti Carburanti, Gas, Criogenia &amp; Autobotti dal 1954 — Catania</title>
+  <meta name="description" content="Dal 1954 a Catania e in tutto il Sud Italia: costruzione, manutenzione e collaudo impianti carburanti, GPL/CNG/LNG, gas criogenici (Centro Assistenza Autorizzato Cryo Service), impianti ATEX e revisione autobotti." />
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+
+  <!-- Google Fonts: Montserrat + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+
+  <!-- IMPORTANT: app.js caricato PRIMA di Alpine.js -->
+  <script defer src="assets/js/app.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+
+  <!-- Schema.org JSON-LD (SEO + GEO/AEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LocalBusiness",
+        "@id": "https://www.emcmanutenzione.it/#organization",
+        "name": "E.M.C. Manutenzione S.r.l.",
+        "foundingDate": "1954",
+        "description": "Azienda operativa dal 1954 a Catania specializzata nella progettazione, costruzione, manutenzione e collaudo di impianti per carburanti, gas GPL/CNG/LNG, criogenia, impianti ATEX e revisione autocisterne.",
+        "url": "https://www.emcmanutenzione.it/",
+        "telephone": "+39 095 816 3627",
+        "faxNumber": "+39 095 816 3469",
+        "email": "emcmanutenzione@emcmanutenzione.it",
+        "vatID": "IT04587100878",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Via Filippo Anfuso snc (Blocco Palma 1, 2 – Zona Industriale)",
+          "addressLocality": "Catania",
+          "addressRegion": "CT",
+          "postalCode": "95121",
+          "addressCountry": "IT"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "07:00",
+            "closes": "13:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "14:30",
+            "closes": "18:00"
+          }
+        ],
+        "areaServed": "Sud Italia"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "In quali aree geografiche operate per interventi su impianti e cisterne?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "La sede operativa di oltre 4.600 mq si trova nella Zona Industriale di Catania (Via Filippo Anfuso snc). Operiamo in tutta la Sicilia e il Sud Italia, inclusi ambiti portuali e aeroportuali."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quali verifiche eseguite su serbatoi carburanti e serbatoi GPL?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Eseguiamo posa nuovi serbatoi con scintillografo, prove di tenuta con azoto o ultrasuoni (SDT), verifiche spessimetriche ad ultrasuoni, verifiche decennali GPL, bonifica, pulizia interna, taglio e rottamazione."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Siete autorizzati per interventi su autocisterne criogeniche?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sì. Come Centro Assistenza Autorizzato CRYO SERVICE interveniamo su autobotti criogeniche per Ossigeno, Azoto e Argon: collaudi complessi, revisione pompe criogeniche e verifica/ripristino del vuoto nell'intercapedine."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body x-data="emcApp()">
+
+  <!-- 1. Top Utility Bar -->
+  <div class="top-utility-bar">
+    <div class="container top-utility-inner">
+      <div class="top-utility-group">
+        <a href="tel:0958163627" class="top-utility-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>095 816 3627</span>
+        </a>
+        <a href="mailto:emcmanutenzione@emcmanutenzione.it" class="top-utility-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span>emcmanutenzione@emcmanutenzione.it</span>
+        </a>
+        <span class="top-utility-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Catania · Zona Industriale</span>
+        </span>
+      </div>
+      <div class="top-utility-group">
+        <span class="top-utility-item">Lun–Ven: 07:00–13:00 / 14:30–18:00</span>
+        <span class="top-utility-badge">Dal 1954 · P.IVA 04587100878</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Sticky Navbar -->
+  <header class="site-header" :class="{ 'is-scrolled': scrolled }">
+    <div class="container navbar-inner">
+      <a href="#top" class="brand-logo" aria-label="E.M.C. Manutenzione S.r.l. Home">
+        <img src="assets/img/logo.png" alt="Logo E.M.C. Manutenzione S.r.l." />
+      </a>
+
+      <nav aria-label="Navigazione principale">
+        <ul class="nav-links">
+          <li><a href="#azienda">Azienda</a></li>
+          <li><a href="#divisioni">Divisioni</a></li>
+          <li><a href="#settori">Settori</a></li>
+          <li><a href="#certificazioni">Certificazioni &amp; Corsi</a></li>
+          <li><a href="#realizzazioni">Realizzazioni</a></li>
+          <li><a href="#contatti">Contatti</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#preventivo" class="btn-emc btn-emc-primary nav-desktop-cta">
+          <span>Richiedi Preventivo</span>
+          <span class="btn-icon-badge" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+        </a>
+        <button type="button" class="mobile-toggle" @click="mobileMenu = true" aria-label="Apri menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Offcanvas Drawer -->
+  <div class="mobile-drawer" x-show="mobileMenu" x-transition.opacity x-cloak>
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span class="text-eyebrow" style="color:var(--emc-yellow);">E.M.C. Manutenzione S.r.l.</span>
+      <button type="button" @click="mobileMenu = false" aria-label="Chiudi menu" style="background:rgba(255,255,255,0.1); border:none; color:#fff; width:40px; height:40px; border-radius:10px; font-size:1.2rem; cursor:pointer;">✕</button>
+    </div>
+    <nav style="display:flex; flex-direction:column; gap:18px; font-family:var(--font-display); font-size:1.35rem; font-weight:700; margin-top:18px;">
+      <a href="#azienda" @click="mobileMenu=false">Azienda dal 1954</a>
+      <a href="#divisioni" @click="mobileMenu=false">Divisioni &amp; Servizi</a>
+      <a href="#settori" @click="mobileMenu=false">Settori Operativi</a>
+      <a href="#certificazioni" @click="mobileMenu=false">Certificazioni &amp; Corsi</a>
+      <a href="#realizzazioni" @click="mobileMenu=false">Interventi &amp; Progetti</a>
+      <a href="#preventivo" @click="mobileMenu=false" style="color:var(--emc-yellow);">Richiedi Preventivo B2B</a>
+    </nav>
+    <div style="margin-top:auto; font-size:0.88rem; color:var(--emc-muted-light);">
+      <div>Via Filippo Anfuso snc · Blocco Palma 1, 2 · Catania</div>
+      <div style="margin-top:6px;">Tel. 095 816 3627 · emcmanutenzione@emcmanutenzione.it</div>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- 3. Hero Split-Screen con Divisione Diagonale a Metà -->
+    <section class="hero-section">
+      <div class="hero-left-pane">
+        <div class="hero-left-content">
+          <span class="text-eyebrow text-eyebrow-boxed hero-reveal" style="color:var(--emc-yellow); border-color:rgba(248,240,64,0.35); background:rgba(248,240,64,0.10);">
+            DAL 1954 · CATANIA &amp; SUD ITALIA
+          </span>
+
+          <h1 class="hero-title hero-reveal">
+            Impianti &amp; Manutenzione per <span class="accent-line">Carburanti, Gas e Criogenia.</span>
+          </h1>
+
+          <p class="hero-subtitle hero-reveal">
+            Progettazione, costruzione e collaudo di impianti petroliferi, reti GPL/CNG/LNG, impianti elettrici ATEX e autocisterne. Un polo industriale di oltre 4.600 mq a Catania al servizio delle principali compagnie energetiche.
+          </p>
+
+          <div class="hero-cta-group hero-reveal">
+            <a href="#preventivo" class="btn-emc btn-emc-primary">
+              <span>Richiedi Preventivo B2B</span>
+              <span class="btn-icon-badge" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+            </a>
+            <a href="#divisioni" class="btn-emc btn-emc-secondary">
+              <span>Esplora le Divisioni</span>
+              <span class="btn-icon-badge" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              </span>
+            </a>
+          </div>
+
+          <div class="hero-trust-strip hero-reveal">
+            <span class="hero-pill"><span class="hero-pill-dot"></span> Costruttori Metrici</span>
+            <span class="hero-pill"><span class="hero-pill-dot"></span> Impianti ATEX &amp; Antincendio</span>
+            <span class="hero-pill"><span class="hero-pill-dot"></span> Revisioni Triennali &amp; Esennali</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pannello Destro con Taglio Diagonale -->
+      <div class="hero-visual-panel">
+        <img class="hero-visual-img" src="assets/img/real-sede-cryo.jpg" alt="Sede operativa E.M.C. Manutenzione S.r.l. con autocisterna criogenica a Catania" />
+        <div class="hero-visual-scrim"></div>
+
+        <aside class="hero-floating-card">
+          <span class="cryo-badge">Centro Assistenza Autorizzato · CRYO SERVICE</span>
+          <div style="font-family:var(--font-display); font-weight:800; font-size:1rem; color:#fff; margin-top:10px;">
+            Sede Operativa Zona Industriale Catania
+          </div>
+          <div class="hero-mini-metrics">
+            <div>
+              <strong>1954</strong>
+              <span>Fondazione</span>
+            </div>
+            <div>
+              <strong>4.600 mq</strong>
+              <span>Area Operativa</span>
+            </div>
+            <div>
+              <strong>Sud Italia</strong>
+              <span>Porti &amp; Impianti</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 4. Partner & Compagnie Petrolifere — Loghi a Scorrimento -->
+    <section class="partners-strip" aria-label="Compagnie Petrolifere e Partner Strategici">
+      <div class="container">
+        <div class="partners-caption">Collaborazioni consolidate con primarie compagnie petrolifere e partner tecnologici</div>
+      </div>
+      <div class="marquee-wrap">
+        <!-- Gruppo 1 -->
+        <div class="partner-logo-card" title="ExxonMobil">
+          <svg viewBox="0 0 190 42" aria-label="ExxonMobil">
+            <text x="95" y="29" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="22" letter-spacing="-0.5" fill="#EE1C25">Exxon<tspan fill="#102880">Mobil</tspan></text>
+          </svg>
+        </div>
+        <div class="partner-logo-card" title="Kuwait Petroleum Q8">
+          <svg viewBox="0 0 190 44" aria-label="Kuwait Petroleum Q8">
+            <polygon points="22,6 44,6 52,20 34,38 14,22" fill="#003DA5"/>
+            <polygon points="24,10 40,10 44,18 33,31 20,20" fill="#FFD100"/>
+            <text x="116" y="28" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="18" fill="#003DA5">KUWAIT <tspan fill="#E30613">Q8</tspan></text>
+          </svg>
+        </div>
+        <div class="partner-logo-card" title="ERG">
+          <svg viewBox="0 0 160 44" aria-label="ERG">
+            <circle cx="34" cy="22" r="14" fill="none" stroke="#78BE20" stroke-width="4.5"/>
+            <path d="M34 8 A14 14 0 0 1 48 22" fill="none" stroke="#0066B3" stroke-width="4.5"/>
+            <text x="100" y="29" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="24" letter-spacing="1" fill="#0066B3">ERG</text>
+          </svg>
+        </div>
+        <div class="partner-logo-card" title="Tamoil">
+          <svg viewBox="0 0 180 44" aria-label="Tamoil">
+            <rect x="14" y="9" width="26" height="26" rx="6" fill="#003399"/>
+            <path d="M18 22 H36" stroke="#E30613" stroke-width="4"/>
+            <text x="110" y="29" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="21" letter-spacing="1" fill="#003399">TAMOIL</text>
+          </svg>
+        </div>
+        <div class="partner-logo-card" title="IP Italiana Petroli">
+          <svg viewBox="0 0 190 44" aria-label="IP Italiana Petroli">
+            <rect x="14" y="7" width="38" height="30" rx="6" fill="#003DA5"/>
+            <text x="33" y="28" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="19" fill="#FFFFFF">IP</text>
+            <text x="122" y="27" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="13" fill="#003DA5">ITALIANA PETROLI</text>
+          </svg>
+        </div>
+        <div class="partner-logo-card" title="LUKOIL">
+          <svg viewBox="0 0 180 44" aria-label="LUKOIL">
+            <rect x="14" y="8" width="152" height="28" rx="6" fill="#E30613"/>
+            <text x="90" y="28" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="19" letter-spacing="2" fill="#FFFFFF">LUKOIL</text>
+          </svg>
+        </div>
+        <div class="partner-logo-card" title="SEPA">
+          <svg viewBox="0 0 160 44" aria-label="SEPA">
+            <polygon points="18,32 30,10 42,32" fill="#F05038"/>
+            <text x="96" y="29" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="22" letter-spacing="1.5" fill="#102880">SEPA</text>
+          </svg>
+        </div>
+        <div class="partner-logo-card" title="CRYO SERVICE">
+          <svg viewBox="0 0 210 44" aria-label="Cryo Service">
+            <circle cx="28" cy="22" r="13" fill="#005BAC"/>
+            <path d="M22 22 L28 14 L34 22 L28 30 Z" fill="#FFFFFF"/>
+            <text x="124" y="27" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="16" letter-spacing="0.8" fill="#005BAC">CRYO <tspan fill="#00AEEF">SERVICE</tspan></text>
+          </svg>
+        </div>
+
+        <!-- Gruppo 2 (Duplicato per loop continuo) -->
+        <div class="partner-logo-card" aria-hidden="true">
+          <svg viewBox="0 0 190 42"><text x="95" y="29" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="22" letter-spacing="-0.5" fill="#EE1C25">Exxon<tspan fill="#102880">Mobil</tspan></text></svg>
+        </div>
+        <div class="partner-logo-card" aria-hidden="true">
+          <svg viewBox="0 0 190 44"><polygon points="22,6 44,6 52,20 34,38 14,22" fill="#003DA5"/><polygon points="24,10 40,10 44,18 33,31 20,20" fill="#FFD100"/><text x="116" y="28" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="18" fill="#003DA5">KUWAIT <tspan fill="#E30613">Q8</tspan></text></svg>
+        </div>
+        <div class="partner-logo-card" aria-hidden="true">
+          <svg viewBox="0 0 160 44"><circle cx="34" cy="22" r="14" fill="none" stroke="#78BE20" stroke-width="4.5"/><path d="M34 8 A14 14 0 0 1 48 22" fill="none" stroke="#0066B3" stroke-width="4.5"/><text x="100" y="29" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="24" letter-spacing="1" fill="#0066B3">ERG</text></svg>
+        </div>
+        <div class="partner-logo-card" aria-hidden="true">
+          <svg viewBox="0 0 180 44"><rect x="14" y="9" width="26" height="26" rx="6" fill="#003399"/><path d="M18 22 H36" stroke="#E30613" stroke-width="4"/><text x="110" y="29" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="21" letter-spacing="1" fill="#003399">TAMOIL</text></svg>
+        </div>
+        <div class="partner-logo-card" aria-hidden="true">
+          <svg viewBox="0 0 190 44"><rect x="14" y="7" width="38" height="30" rx="6" fill="#003DA5"/><text x="33" y="28" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="19" fill="#FFFFFF">IP</text><text x="122" y="27" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="13" fill="#003DA5">ITALIANA PETROLI</text></svg>
+        </div>
+        <div class="partner-logo-card" aria-hidden="true">
+          <svg viewBox="0 0 180 44"><rect x="14" y="8" width="152" height="28" rx="6" fill="#E30613"/><text x="90" y="28" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="19" letter-spacing="2" fill="#FFFFFF">LUKOIL</text></svg>
+        </div>
+        <div class="partner-logo-card" aria-hidden="true">
+          <svg viewBox="0 0 160 44"><polygon points="18,32 30,10 42,32" fill="#F05038"/><text x="96" y="29" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="22" letter-spacing="1.5" fill="#102880">SEPA</text></svg>
+        </div>
+        <div class="partner-logo-card" aria-hidden="true">
+          <svg viewBox="0 0 210 44"><circle cx="28" cy="22" r="13" fill="#005BAC"/><path d="M22 22 L28 14 L34 22 L28 30 Z" fill="#FFFFFF"/><text x="124" y="27" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="16" letter-spacing="0.8" fill="#005BAC">CRYO <tspan fill="#00AEEF">SERVICE</tspan></text></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Chi Siamo (Split + Double Bezel + GSAP Counters) -->
+    <section id="azienda" class="section-pad bg-blueprint-light">
+      <div class="container about-grid">
+        <div class="gsap-stagger-group">
+          <span class="text-eyebrow text-eyebrow-boxed gsap-item">Chi Siamo · Dal 1954</span>
+          <h2 class="section-title gsap-item">Solidità industriale nel settore petrolifero ed energetico.</h2>
+          <p class="section-lead gsap-item" style="margin-top:18px;">
+            <strong>E.M.C. Manutenzione S.r.l.</strong> opera dal 1954 con sede operativa nella Zona Industriale di Catania, in Via Filippo Anfuso snc, su un’area di oltre <strong>4.600 mq</strong> di cui <strong>1.500 mq coperti</strong>.
+          </p>
+          <p class="gsap-item" style="color:var(--emc-muted); margin-top:12px;">
+            Nel corso di oltre settant’anni abbiamo costruito rapporti continuativi con primarie compagnie petrolifere e operatori dei gas tecnici, erogando servizi di progettazione, costruzione, installazione, manutenzione e collaudo in tutto il Sud Italia, compresi contesti portuali e aeroportuali.
+          </p>
+
+          <div class="pill-tags gsap-item">
+            <span class="pill-tag">Esperienza dal 1954</span>
+            <span class="pill-tag">4.600 mq a Catania</span>
+            <span class="pill-tag">Costruttori Metrici</span>
+            <span class="pill-tag">Personale Formato dai Costruttori</span>
+            <span class="pill-tag">Partner CRYO SERVICE</span>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:14px; margin-top:30px;" class="gsap-item">
+            <a href="#preventivo" class="btn-emc btn-emc-primary">
+              <span>Richiedi Consulenza Tecnica</span>
+              <span class="btn-icon-badge" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+            </a>
+            <a href="assets/presentazione-emc.pdf" target="_blank" rel="noopener" class="btn-emc btn-emc-outline-navy">
+              <span>Presentazione Aziendale (PDF)</span>
+              <span class="btn-icon-badge" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <div class="about-media-stack">
+          <div class="bezel-frame">
+            <img src="assets/img/real-ingresso-cryo.jpg" alt="Ingresso sede operativa E.M.C. Manutenzione S.r.l. a Catania" />
+          </div>
+          <div class="bezel-frame">
+            <img src="assets/img/real-officina-pompe.jpg" alt="Banco revisione pompe e componenti meccaniche nell'officina E.M.C." />
+          </div>
+          <div class="about-counters">
+            <div class="counter-card">
+              <div class="counter-num" data-count="70" data-suffix="+">70+</div>
+              <div class="counter-label">Anni di attività (dal 1954)</div>
+            </div>
+            <div class="counter-card">
+              <div class="counter-num" data-count="4600" data-suffix=" mq">4.600 mq</div>
+              <div class="counter-label">Area operativa Catania</div>
+            </div>
+            <div class="counter-card">
+              <div class="counter-num" data-count="1500" data-suffix=" mq">1.500 mq</div>
+              <div class="counter-label">Officine coperte attrezzate</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Divisioni & Servizi — Ognuna delle 6 Card ha la sua Foto Dedicata -->
+    <section id="divisioni" class="section-pad section-dark bg-blueprint">
+      <div class="container">
+        <div class="services-header">
+          <div>
+            <span class="text-eyebrow text-eyebrow-boxed">Divisioni Operative</span>
+            <h2 class="section-title">Servizi tecnici completi, dalla posa al collaudo.</h2>
+            <p class="section-lead">
+              Un unico interlocutore strutturato per impianti di distribuzione, depositi idrocarburi, reti ATEX, autocisterne e gas criogenici.
+            </p>
+          </div>
+          <a href="assets/presentazione-emc.pdf" target="_blank" rel="noopener" class="btn-emc btn-emc-secondary">
+            <span>Scarica Brochure PDF</span>
+            <span class="btn-icon-badge" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </span>
+          </a>
+        </div>
+
+        <div class="services-grid gsap-stagger-group">
+          <!-- Card 1 -->
+          <article class="service-card-outer gsap-item">
+            <div class="service-card-inner">
+              <div class="service-card-photo">
+                <img src="assets/img/real-piazzale-gpl.jpg" alt="Impianti carburanti, GPL e piazzale operativo" loading="lazy" />
+                <span class="service-photo-badge">01 · Carburanti &amp; GPL</span>
+              </div>
+              <div class="service-card-body">
+                <h3>Impianti Carburanti, GPL &amp; Depositi</h3>
+                <p>Costruzione e manutenzione integrale di impianti stradali, depositi petroliferi e stazioni GPL, CNG ed LNG.</p>
+                <ul class="service-specs">
+                  <li>Manutenzione distributori carburanti e GPL</li>
+                  <li>Bonifica serbatoi, pulizia interna, taglio e rottamazione</li>
+                  <li>Interventi in ambito portuale, aeroportuale e lavaggio</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="service-card-outer gsap-item">
+            <div class="service-card-inner">
+              <div class="service-card-photo">
+                <img src="assets/img/real-erogatori.jpg" alt="Posa tubazioni idrocarburi in polietilene alta densità" loading="lazy" />
+                <span class="service-photo-badge">02 · Tubazioni Certificate</span>
+              </div>
+              <div class="service-card-body">
+                <h3>Tubazioni per Idrocarburi</h3>
+                <p>Posa in opera certificata per il trasporto di idrocarburi liquidi e gassosi con tecnologie ad alta tenuta.</p>
+                <ul class="service-specs">
+                  <li>Acciaio elettrosaldato (anche incamiciato) e zincato</li>
+                  <li>Polietilene ad alta densità KPS, UPP e variante conduttiva</li>
+                  <li>Barriera secondaria per monitoraggio continuo della tenuta</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="service-card-outer gsap-item">
+            <div class="service-card-inner">
+              <div class="service-card-photo">
+                <img src="assets/img/real-impianto-serbatoi.jpg" alt="Installazione serbatoi, prove di tenuta e verifiche" loading="lazy" />
+                <span class="service-photo-badge">03 · Serbatoi &amp; Verifiche</span>
+              </div>
+              <div class="service-card-body">
+                <h3>Serbatoi, Prove &amp; Verifiche</h3>
+                <p>Installazione di nuovi serbatoi e diagnostica strumentale non distruttiva per la sicurezza strutturale.</p>
+                <ul class="service-specs">
+                  <li>Controllo rivestimento antiruggine con scintillografo</li>
+                  <li>Prove di tenuta con azoto e ultrasuoni (SDT)</li>
+                  <li>Verifiche decennali GPL e spessimetria ad ultrasuoni</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="service-card-outer gsap-item">
+            <div class="service-card-inner">
+              <div class="service-card-photo">
+                <img src="assets/img/atex-engineering.jpg" alt="Tecnico E.M.C. su quadri elettrici ATEX e telecontrollo" loading="lazy" />
+                <span class="service-photo-badge">04 · ATEX &amp; Metrici</span>
+              </div>
+              <div class="service-card-body">
+                <h3>Attrezzature, Misuratori &amp; Impianti ATEX</h3>
+                <p>Impiantistica tecnologica completa a servizio degli impianti petroliferi e taratura metrica certificata.</p>
+                <ul class="service-specs">
+                  <li>Impianti elettrici ATEX, messa a terra e scariche atmosferiche</li>
+                  <li>Erogatori, terminali self-service e centraline di controllo</li>
+                  <li>Antincendio (acqua/CO₂) e trattamento acque di piazzale</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 5: Criogenia & Cryo Service -->
+          <article class="service-card-outer is-highlighted gsap-item">
+            <div class="service-card-inner">
+              <div class="service-card-photo">
+                <img src="assets/img/cryogenics-plant.jpg" alt="Collettori e valvole criogeniche per Ossigeno, Azoto e Argon" loading="lazy" />
+                <span class="service-photo-badge" style="background:rgba(240,80,56,0.92); color:#fff; border-color:rgba(255,255,255,0.35);">05 · Partner CRYO SERVICE</span>
+              </div>
+              <div class="service-card-body">
+                <h3>Gas Criogenici &amp; Autocisterne Speciali</h3>
+                <p>Divisione dedicata alle autobotti criogeniche per gas tecnici vitali quali <strong>Ossigeno, Azoto e Argon</strong>.</p>
+                <ul class="service-specs">
+                  <li>Collaudi complessi su cisterne criogeniche specialistiche</li>
+                  <li>Revisione pompe criogeniche e valvolame di sicurezza</li>
+                  <li>Verifica e ripristino del vuoto nell’intercapedine</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="service-card-outer gsap-item">
+            <div class="service-card-inner">
+              <div class="service-card-photo">
+                <img src="assets/img/tanker-workshop.jpg" alt="Officina collaudi, taratura e revisione autobotti" loading="lazy" />
+                <span class="service-photo-badge">06 · Autobotti &amp; Cisterna</span>
+              </div>
+              <div class="service-card-body">
+                <h3>Autobotti, Autocisterne &amp; Autoespurghi</h3>
+                <p>Assistenza tecnica completa su cisterna, impianto di bordo e allestimenti per trasporto idrocarburi e mezzi speciali.</p>
+                <ul class="service-specs">
+                  <li>Verifica e taratura metrica dei misuratori</li>
+                  <li>Revisione manichette e revisioni triennali ed esennali</li>
+                  <li>Riparazione e manutenzione su autoespurghi</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Settori Operativi (Light 3-Column Bento) -->
+    <section id="settori" class="section-pad">
+      <div class="container">
+        <span class="text-eyebrow text-eyebrow-boxed">Ambiti di Intervento</span>
+        <h2 class="section-title">Dove operano le nostre squadre tecniche.</h2>
+        <p class="section-lead">
+          Competenze meccaniche, idrauliche, elettriche ed elettroniche applicate a infrastrutture strategiche pubbliche e private.
+        </p>
+
+        <div class="industries-grid gsap-stagger-group">
+          <div class="industry-card gsap-item">
+            <span class="industry-num">01</span>
+            <div class="industry-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 22h12"/><path d="M4 9h10"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/></svg>
+            </div>
+            <h3>Reti Carburanti &amp; Stazioni</h3>
+            <p>Costruzione, revamping, erogatori, self-service e telecontrollo per reti stradali e autostradali.</p>
+          </div>
+
+          <div class="industry-card gsap-item">
+            <span class="industry-num">02</span>
+            <div class="industry-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            </div>
+            <h3>GPL, CNG &amp; LNG</h3>
+            <p>Verifiche decennali serbatoi GPL, impianti gas compressi e liquefatti con prove di tenuta certificate.</p>
+          </div>
+
+          <div class="industry-card gsap-item">
+            <span class="industry-num">03</span>
+            <div class="industry-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"/><path d="m17 5-5 5-5-5"/><path d="m17 19-5-5-5 5"/></svg>
+            </div>
+            <h3>Criogenia &amp; Gas Tecnici</h3>
+            <p>Manutenzione specialistica su pompe criogeniche e vuoto intercapedine per Ossigeno, Azoto e Argon.</p>
+          </div>
+
+          <div class="industry-card gsap-item">
+            <span class="industry-num">04</span>
+            <div class="industry-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/></svg>
+            </div>
+            <h3>Flotte Autocisterne &amp; Autoespurghi</h3>
+            <p>Allestimenti, riparazioni meccaniche, tarature metriche e scadenze periodiche triennali/esennali.</p>
+          </div>
+
+          <div class="industry-card gsap-item">
+            <span class="industry-num">05</span>
+            <div class="industry-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M12 2v8"/></svg>
+            </div>
+            <h3>Ambito Portuale &amp; Aeroportuale</h3>
+            <p>Interventi ad alta sicurezza su depositi, rifornimenti navali, mezzi aeroportuali e linee dedicate.</p>
+          </div>
+
+          <div class="industry-card gsap-item">
+            <span class="industry-num">06</span>
+            <div class="industry-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            </div>
+            <h3>Impianti Ricarica, Lavaggio &amp; Acque</h3>
+            <p>Impianti idrici, sanitari, sistemi di trattamento acque di piazzale, stazioni di ricarica e lavaggio.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Workflow Operativo Interattivo (4 Step + Live Progress Panel) -->
+    <section class="section-pad bg-blueprint-light diagonal-accent">
+      <div class="container">
+        <span class="text-eyebrow text-eyebrow-boxed">Metodo Operativo</span>
+        <h2 class="section-title">Dal sopralluogo al collaudo certificato.</h2>
+
+        <div class="workflow-grid">
+          <div class="workflow-steps">
+            <template x-for="(step, idx) in workflowSteps" :key="step.num">
+              <button
+                type="button"
+                class="workflow-step-btn"
+                :class="{ 'is-active': activeStep === idx }"
+                @click="activeStep = idx">
+                <span class="workflow-step-num" x-text="step.num"></span>
+                <h3 x-text="step.title"></h3>
+                <p x-text="step.desc"></p>
+              </button>
+            </template>
+          </div>
+
+          <aside class="workflow-panel">
+            <span class="text-eyebrow" style="color:var(--emc-yellow);">Avanzamento Intervento</span>
+            <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:12px;">
+              <strong style="font-family:var(--font-display); font-size:1.25rem;" x-text="'Fase ' + (activeStep + 1) + ' di ' + workflowSteps.length"></strong>
+              <span style="font-family:var(--font-display); font-weight:800; color:var(--emc-yellow);" x-text="Math.round(progressPercent) + '%'"></span>
+            </div>
+
+            <div class="progress-track">
+              <div class="progress-fill" :style="'width:' + progressPercent + '%'"></div>
+            </div>
+
+            <h3 style="color:#fff; font-size:1.3rem;" x-text="workflowSteps[activeStep].title"></h3>
+            <p style="color:var(--emc-muted-light); font-size:0.93rem; margin-top:10px;" x-text="workflowSteps[activeStep].desc"></p>
+
+            <div style="margin-top:18px; padding:14px; border-radius:12px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12);">
+              <span style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--emc-yellow); font-weight:700;">Output Rilasciato</span>
+              <div style="font-size:0.9rem; font-weight:600; margin-top:4px;" x-text="workflowSteps[activeStep].deliverable"></div>
+            </div>
+
+            <div class="workflow-controls">
+              <button type="button" class="workflow-ctrl-btn" :disabled="activeStep === 0" @click="activeStep--">← Precedente</button>
+              <button type="button" class="workflow-ctrl-btn" :disabled="activeStep === workflowSteps.length - 1" @click="activeStep++">Successiva →</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Sicurezza, Certificazioni & Corsi (Alpine Tabs) -->
+    <section id="certificazioni" class="section-pad">
+      <div class="container safety-grid">
+        <div class="bezel-frame">
+          <img src="assets/img/atex-engineering.jpg" alt="Tecnico qualificato E.M.C. durante controllo sicurezza quadro ATEX" style="height:480px;" />
+        </div>
+
+        <div>
+          <span class="text-eyebrow text-eyebrow-boxed">Qualità, Abilitazioni &amp; Formazione</span>
+          <h2 class="section-title">Certificazioni operative e corsi specialistici.</h2>
+          <p class="section-lead">
+            Ogni intervento è eseguito da personale con formazione certificata e aggiornata dalle case costruttrici, nel pieno rispetto delle normative di sicurezza e metrologiche.
+          </p>
+
+          <div class="tab-switch" role="tablist">
+            <button type="button" class="tab-btn" :class="{ 'is-active': safetyTab === 'certificazioni' }" @click="safetyTab = 'certificazioni'">Certificazioni &amp; Abilitazioni</button>
+            <button type="button" class="tab-btn" :class="{ 'is-active': safetyTab === 'corsi' }" @click="safetyTab = 'corsi'">Corsi &amp; Formazione Tecnica</button>
+          </div>
+
+          <div class="checklist-cards" x-show="safetyTab === 'certificazioni'" x-transition.opacity>
+            <div class="check-item">
+              <span class="check-badge">✓</span>
+              <div>
+                <strong>Costruttori Metrici &amp; Taratura Misuratori</strong>
+                <span>Controllo e verifica metrica su erogatori di stazione e misuratori montati su autobotti.</span>
+              </div>
+            </div>
+            <div class="check-item">
+              <span class="check-badge">✓</span>
+              <div>
+                <strong>Impianti Elettrici ATEX &amp; Antincendio</strong>
+                <span>Realizzazione impianti in atmosfera esplosiva, messa a terra, scariche atmosferiche e sistemi ad acqua/CO₂.</span>
+              </div>
+            </div>
+            <div class="check-item">
+              <span class="check-badge">✓</span>
+              <div>
+                <strong>Posa Certificata Tubazioni KPS / UPP &amp; Saldatura</strong>
+                <span>Operatori qualificati per acciaio elettrosaldato, incamiciato e polietilene conduttivo a doppia barriera.</span>
+              </div>
+            </div>
+            <div class="check-item">
+              <span class="check-badge">✓</span>
+              <div>
+                <strong>Verifiche Decennali GPL, Prove SDT &amp; Revisioni Cisterna</strong>
+                <span>Controlli con scintillografo, ultrasuoni, spessimetria e revisioni periodiche triennali/esennali.</span>
+              </div>
+            </div>
+            <div class="check-item">
+              <span class="check-badge">✓</span>
+              <div>
+                <strong>Centro Assistenza Autorizzato CRYO SERVICE</strong>
+                <span>Abilitazione specialistica su pompe criogeniche, collaudi e ripristino vuoto su autobotti O₂, N₂, Ar.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="checklist-cards" x-show="safetyTab === 'corsi'" x-transition.opacity x-cloak>
+            <div class="check-item">
+              <span class="check-badge">01</span>
+              <div>
+                <strong>Formazione Operatori Impianti Carburanti &amp; Zone ATEX</strong>
+                <span>Addestramento pratico su procedure di sicurezza, gestione emergenze, blocchi di emergenza e prevenzione rischi ATEX.</span>
+              </div>
+            </div>
+            <div class="check-item">
+              <span class="check-badge">02</span>
+              <div>
+                <strong>Aggiornamento Tecnico su Erogatori, Self-Service &amp; Telecontrollo</strong>
+                <span>Sessioni operative dedicate ai gestori e tecnici di piazzale per la conduzione ordinaria e diagnostica di primo livello.</span>
+              </div>
+            </div>
+            <div class="check-item">
+              <span class="check-badge">03</span>
+              <div>
+                <strong>Sicurezza &amp; Movimentazione Gas Tecnici e Criogenici</strong>
+                <span>Moduli formativi per autisti e operatori di flotta su valvolame, DPI criogenici e procedure di travaso in sicurezza.</span>
+              </div>
+            </div>
+            <div style="margin-top:8px;">
+              <a href="#preventivo" @click="quoteForm.servizio = 'Corsi & Formazione Tecnica'" class="btn-emc btn-emc-primary">
+                <span>Richiedi Calendario Corsi B2B</span>
+                <span class="btn-icon-badge" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Blueprint Strengths (4 Columns Dark) -->
+    <section class="section-pad section-dark bg-blueprint">
+      <div class="container">
+        <span class="text-eyebrow text-eyebrow-boxed">Perché E.M.C. Manutenzione</span>
+        <h2 class="section-title">Affidabilità costruita sul campo dal 1954.</h2>
+
+        <div class="wcu-grid gsap-stagger-group">
+          <div class="wcu-card gsap-item">
+            <div class="wcu-badge-box">70+</div>
+            <h3>Continuità dal 1954</h3>
+            <p>Oltre sette decenni di presenza ininterrotta al fianco di compagnie petrolifere, depositi e operatori logistici.</p>
+          </div>
+          <div class="wcu-card gsap-item">
+            <div class="wcu-badge-box">4.6k</div>
+            <h3>Polo Industriale a Catania</h3>
+            <p>Oltre 4.600 mq con 1.500 mq coperti nella Zona Industriale di Catania per allestimenti e collaudi cisterne.</p>
+          </div>
+          <div class="wcu-card gsap-item">
+            <div class="wcu-badge-box">OEM</div>
+            <h3>Tecnici Formati dai Costruttori</h3>
+            <p>Interventi su componenti meccaniche, idrauliche, elettriche ed elettroniche con formazione ufficiale.</p>
+          </div>
+          <div class="wcu-card gsap-item">
+            <div class="wcu-badge-box">360°</div>
+            <h3>Copertura Sud Italia</h3>
+            <p>Squadre operative mobili per impianti stradali, depositi, aree portuali, aeroportuali e flotte industriali.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Interventi & Realizzazioni (Filterable Portfolio) -->
+    <section id="realizzazioni" class="section-pad">
+      <div class="container">
+        <div class="portfolio-header">
+          <div>
+            <span class="text-eyebrow text-eyebrow-boxed">Interventi &amp; Officina</span>
+            <h2 class="section-title">Operatività reale su impianti e mezzi.</h2>
+          </div>
+
+          <div class="filter-pills">
+            <button type="button" class="filter-pill" :class="{ 'is-active': portfolioFilter === 'tutti' }" @click="portfolioFilter = 'tutti'">Tutti</button>
+            <button type="button" class="filter-pill" :class="{ 'is-active': portfolioFilter === 'carburanti' }" @click="portfolioFilter = 'carburanti'">Carburanti &amp; Serbatoi</button>
+            <button type="button" class="filter-pill" :class="{ 'is-active': portfolioFilter === 'criogenia' }" @click="portfolioFilter = 'criogenia'">Criogenia</button>
+            <button type="button" class="filter-pill" :class="{ 'is-active': portfolioFilter === 'autobotti' }" @click="portfolioFilter = 'autobotti'">Autobotti</button>
+            <button type="button" class="filter-pill" :class="{ 'is-active': portfolioFilter === 'atex' }" @click="portfolioFilter = 'atex'">ATEX</button>
+          </div>
+        </div>
+
+        <div class="portfolio-grid">
+          <template x-for="proj in filteredProjects" :key="proj.title">
+            <article class="project-card">
+              <div class="project-media">
+                <img :src="proj.img" :alt="proj.title" loading="lazy" />
+                <span class="project-cat-badge" x-text="proj.catLabel"></span>
+              </div>
+              <div class="project-body">
+                <h3 x-text="proj.title"></h3>
+                <p x-text="proj.desc"></p>
+                <div class="project-tags" x-text="proj.tags"></div>
+              </div>
+            </article>
+          </template>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. Modulo Richiesta Preventivo B2B (con Selezione Certificazioni & Abilitazioni) -->
+    <section id="preventivo" class="section-pad bg-blueprint-light diagonal-accent">
+      <div class="container quote-grid">
+        <div class="quote-info-card">
+          <span class="text-eyebrow" style="color:var(--emc-yellow);">Preventivi &amp; Assistenza B2B</span>
+          <h2 style="color:#fff; font-size:2rem; margin-top:14px;">Richiedi un sopralluogo o un preventivo tecnico.</h2>
+          <p style="color:var(--emc-muted-light); margin-top:14px;">
+            Seleziona la divisione, indica le eventuali certificazioni o verifiche normative richieste e descrivi l’impianto o il mezzo: il nostro ufficio tecnico di Catania ti risponderà in tempi rapidi.
+          </p>
+
+          <div style="margin-top:28px; display:grid; gap:14px; font-size:0.92rem;">
+            <div style="padding:14px 16px; border-radius:12px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12);">
+              <strong style="color:var(--emc-yellow); display:block;">Sede Operativa</strong>
+              Via Filippo Anfuso snc (Blocco Palma 1, 2 – Zona Industriale), 95121 Catania (CT)
+            </div>
+            <div style="padding:14px 16px; border-radius:12px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12);">
+              <strong style="color:var(--emc-yellow); display:block;">Contatti Diretti</strong>
+              Tel. 095 816 3627 · Fax 095 816 3469<br />
+              Email: emcmanutenzione@emcmanutenzione.it
+            </div>
+            <div style="padding:14px 16px; border-radius:12px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12);">
+              <strong style="color:var(--emc-yellow); display:block;">Orari di Apertura</strong>
+              Lun–Ven: 07:00–13:00 e 14:30–18:00
+            </div>
+          </div>
+        </div>
+
+        <div class="quote-form-card">
+          <template x-if="!quoteSubmitted">
+            <form @submit.prevent="submitQuote">
+              <h3 style="font-size:1.45rem; color:var(--emc-navy); margin-bottom:20px;">Modulo Richiesta Preventivo / Intervento</h3>
+
+              <div class="form-grid-2">
+                <div class="form-field">
+                  <label for="f-azienda">Ragione Sociale / Azienda *</label>
+                  <input id="f-azienda" type="text" x-model="quoteForm.azienda" placeholder="Es. Trasporti Energetici S.r.l." required />
+                </div>
+                <div class="form-field">
+                  <label for="f-referente">Nome e Ruolo Referente</label>
+                  <input id="f-referente" type="text" x-model="quoteForm.referente" placeholder="Es. Ing. Marco Rossi" />
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-field">
+                  <label for="f-email">Email Aziendale *</label>
+                  <input id="f-email" type="email" x-model="quoteForm.email" placeholder="nome@azienda.it" required />
+                </div>
+                <div class="form-field">
+                  <label for="f-tel">Telefono</label>
+                  <input id="f-tel" type="tel" x-model="quoteForm.telefono" placeholder="+39 095 ..." />
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-field">
+                  <label for="f-servizio">Divisione / Tipologia Richiesta</label>
+                  <select id="f-servizio" x-model="quoteForm.servizio">
+                    <option>Impianti Carburanti &amp; Depositi</option>
+                    <option>Tubazioni Idrocarburi (Acciaio / KPS / UPP)</option>
+                    <option>Serbatoi, Prove SDT, Scintillografo &amp; Bonifiche</option>
+                    <option>Impianti Elettrici ATEX, Antincendio &amp; Misuratori</option>
+                    <option>Autobotti, Autocisterne &amp; Revisioni Triennali/Esennali</option>
+                    <option>Autobotti &amp; Pompe Criogeniche (Cryo Service)</option>
+                    <option>Corsi &amp; Formazione Tecnica</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="f-localita">Area / Provincia Impianto</label>
+                  <input id="f-localita" type="text" x-model="quoteForm.localita" />
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label>Certificazioni, Abilitazioni &amp; Verifiche Richieste (opzionale)</label>
+                <div class="cert-pills-grid">
+                  <template x-for="cert in certificazioniOptions" :key="cert">
+                    <button
+                      type="button"
+                      class="cert-check-pill"
+                      :class="{ 'is-selected': quoteForm.certificazioni.includes(cert) }"
+                      @click="toggleCertificazione(cert)">
+                      <span class="cert-check-box" x-text="quoteForm.certificazioni.includes(cert) ? '✓' : ''"></span>
+                      <span x-text="cert"></span>
+                    </button>
+                  </template>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="f-note">Dettagli Tecnici (capacità serbatoi, tipologia cisterna, scadenza revisione)</label>
+                <textarea id="f-note" rows="4" x-model="quoteForm.note" placeholder="Indica il tipo di impianto o veicolo, eventuali scadenze normative o richieste specifiche..."></textarea>
+              </div>
+
+              <p x-show="quoteError" x-text="quoteError" style="color:var(--emc-red); font-weight:600; font-size:0.88rem; margin:0 0 14px;"></p>
+
+              <button type="submit" class="btn-emc btn-emc-primary" style="width:100%; justify-content:space-between;">
+                <span>Invia Richiesta Preventivo B2B</span>
+                <span class="btn-icon-badge" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </span>
+              </button>
+            </form>
+          </template>
+
+          <template x-if="quoteSubmitted">
+            <div style="text-align:center; padding:32px 16px;">
+              <div style="width:64px; height:64px; border-radius:50%; background:rgba(16,40,128,0.1); color:var(--emc-navy); display:inline-flex; align-items:center; justify-content:center; font-size:1.8rem; margin-bottom:16px;">✓</div>
+              <h3 style="color:var(--emc-navy); font-size:1.45rem;">Richiesta registrata (Anteprima Mockup)</h3>
+              <p style="color:var(--emc-muted); margin-top:10px;">
+                Grazie <strong x-text="quoteForm.azienda"></strong>: la richiesta per <strong x-text="quoteForm.servizio"></strong> è pronta per essere collegata al modulo PHP di invio email e tracciamento B2B.
+              </p>
+              <template x-if="quoteForm.certificazioni.length > 0">
+                <p style="font-size:0.88rem; color:var(--emc-navy); font-weight:600;">
+                  Certificazioni/Verifiche selezionate: <span x-text="quoteForm.certificazioni.join(' · ')"></span>
+                </p>
+              </template>
+              <button type="button" class="btn-emc btn-emc-outline-navy btn-emc-plain" style="margin-top:16px;" @click="quoteSubmitted = false">Compila una nuova richiesta</button>
+            </div>
+          </template>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. FAQ Tecniche (GEO/AEO Answer-First Accordion) -->
+    <section class="section-pad">
+      <div class="container faq-grid">
+        <div>
+          <span class="text-eyebrow text-eyebrow-boxed">Domande Frequenti</span>
+          <h2 class="section-title">Risposte rapide su collaudi, verifiche e copertura.</h2>
+          <p class="section-lead">
+            Informazioni chiare per responsabili tecnici, gestori di impianti, trasportatori ADR e uffici acquisti.
+          </p>
+          <a href="tel:0958163627" class="btn-emc btn-emc-outline-navy" style="margin-top:26px;">
+            <span>Chiama l'Ufficio Tecnico</span>
+            <span class="btn-icon-badge" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </span>
+          </a>
+        </div>
+
+        <div>
+          <template x-for="(item, idx) in faqs" :key="item.q">
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" @click="openFaq = openFaq === idx ? -1 : idx">
+                <span x-text="item.q"></span>
+                <span x-text="openFaq === idx ? '−' : '+'" style="font-size:1.3rem; color:var(--emc-red);"></span>
+              </button>
+              <div class="faq-body" x-show="openFaq === idx" x-transition x-text="item.a"></div>
+            </div>
+          </template>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 14. Footer Dark con Watermark Monogramma -->
+  <footer id="contatti" class="site-footer">
+    <img src="assets/img/monogramma.png" alt="" class="footer-watermark" aria-hidden="true" />
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="background:#fff; display:inline-block; padding:10px 14px; border-radius:12px;">
+            <img src="assets/img/logo.png" alt="E.M.C. Manutenzione S.r.l." style="height:40px; width:auto;" />
+          </div>
+          <p style="margin-top:18px; font-size:0.9rem; color:var(--emc-muted-light);">
+            Dal 1954 progettazione, costruzione, manutenzione e collaudo di impianti per carburanti, gas, criogenia e veicoli speciali nel Sud Italia.
+          </p>
+          <p style="font-size:0.84rem; color:rgba(255,255,255,0.72);">
+            P.IVA: 04587100878 · REA: CT-305833<br />
+            PEC: fratellimanno.snc@pec.it
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-title">Navigazione</div>
+          <ul class="footer-list">
+            <li><a href="#azienda">Azienda dal 1954</a></li>
+            <li><a href="#divisioni">Divisioni &amp; Servizi</a></li>
+            <li><a href="#settori">Settori Operativi</a></li>
+            <li><a href="#certificazioni">Certificazioni &amp; Corsi</a></li>
+            <li><a href="#realizzazioni">Interventi &amp; Progetti</a></li>
+            <li><a href="#preventivo">Richiedi Preventivo</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-title">Sedi Catania</div>
+          <ul class="footer-list">
+            <li><strong>Sede Operativa:</strong><br />Via Filippo Anfuso snc (Blocco Palma 1, 2 – Zona Industriale), 95121 Catania (CT)</li>
+            <li><strong>Sede Legale:</strong><br />Viale Vittorio Veneto 122, 95127 Catania (CT)</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-title">Contatti &amp; Orari</div>
+          <ul class="footer-list">
+            <li><a href="tel:0958163627">Tel: 095 816 3627</a></li>
+            <li>Fax: 095 816 3469</li>
+            <li><a href="mailto:emcmanutenzione@emcmanutenzione.it">emcmanutenzione@emcmanutenzione.it</a></li>
+            <li><strong>Orari:</strong> Lun–Ven<br />07:00–13:00 / 14:30–18:00</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 E.M.C. Manutenzione S.r.l. — Tutti i diritti riservati.</span>
+        <span>Catania · Impianti Carburanti, Gas, Criogenia &amp; Autobotti dal 1954</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
