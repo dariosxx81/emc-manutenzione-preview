@@ -147,7 +147,18 @@ h1, h2, h3, h4, .font-display {
 }
 
 .pl-section-soft {
-  background: var(--pl-offwhite);
+  background-color: var(--pl-offwhite);
+  background-image:
+    linear-gradient(rgba(16, 40, 128, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 40, 128, 0.045) 1px, transparent 1px),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 28px,
+      rgba(16, 40, 128, 0.02) 28px,
+      rgba(16, 40, 128, 0.02) 29px
+    );
+  background-size: 40px 40px, 40px 40px, auto;
 }
 
 /* ==========================================================================
@@ -256,7 +267,7 @@ h1, h2, h3, h4, .font-display {
   display: flex;
   align-items: stretch;
   justify-content: space-between;
-  min-height: 76px;
+  min-height: 88px;
   gap: 20px;
 }
 
@@ -267,9 +278,9 @@ h1, h2, h3, h4, .font-display {
 }
 
 .pl-logo-link img {
-  height: 42px;
+  height: 60px;
   width: auto;
-  max-width: 230px;
+  max-width: 320px;
   object-fit: contain;
 }
 
@@ -347,7 +358,11 @@ h1, h2, h3, h4, .font-display {
    2. Hero Full-Width Split 50/50 (Sinistra Testo Chiaro | Destra Foto Diagonale Full-Height)
    ========================================================================== */
 .pl-hero {
-  background: var(--pl-offwhite);
+  background-color: var(--pl-offwhite);
+  background-image:
+    linear-gradient(rgba(16, 40, 128, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 40, 128, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
   position: relative;
   border-bottom: 1px solid var(--pl-border);
   overflow: hidden;
@@ -709,7 +724,12 @@ h1, h2, h3, h4, .font-display {
    5. Blocco Blu EMC Valori & Qualità (2 Colonne Bilanciate — Zero Buco Bianco)
    ========================================================================== */
 .pl-values-section {
-  background: var(--pl-navy);
+  background-color: var(--pl-navy-deep);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    radial-gradient(circle at 85% 20%, rgba(223, 63, 43, 0.16), transparent 45%);
+  background-size: 44px 44px, 44px 44px, 100% 100%;
   color: var(--pl-white);
   position: relative;
   padding: 84px 0;
@@ -1195,7 +1215,11 @@ h1, h2, h3, h4, .font-display {
    10. Footer
    ========================================================================== */
 .pl-footer {
-  background: var(--pl-navy-footer);
+  background-color: var(--pl-navy-footer);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
   color: rgba(255, 255, 255, 0.85);
   padding: 72px 0 28px;
   position: relative;
@@ -1208,7 +1232,7 @@ h1, h2, h3, h4, .font-display {
 }
 
 .pl-footer-logo {
-  height: 40px;
+  height: 54px;
   width: auto;
   object-fit: contain;
 }
@@ -1276,7 +1300,7 @@ h1, h2, h3, h4, .font-display {
 }
 
 .pl-drawer-logo {
-  height: 36px;
+  height: 44px;
   width: auto;
   max-width: calc(100% - 58px);
   object-fit: contain;
@@ -1357,6 +1381,13 @@ h1, h2, h3, h4, .font-display {
 @media (max-width: 680px) {
   .container {
     padding: 0 16px;
+  }
+  .pl-header-inner {
+    min-height: 76px;
+  }
+  .pl-logo-link img {
+    height: 48px;
+    max-width: 245px;
   }
   .pl-section {
     padding: 64px 0;
